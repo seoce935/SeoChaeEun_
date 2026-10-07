@@ -1,0 +1,2203 @@
+2026-09-30T02:06:22.173Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:06:22.173Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "precheckCompleted",
+  "status": "succeeded",
+  "phase": "precheck",
+  "details": {
+    "components": [
+      {
+        "name": "jdk",
+        "baseVersion": "21",
+        "targetVersion": "25"
+      }
+    ]
+  }
+}}).
+2026-09-30T02:06:22.174Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:06:22.174Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:06:22.175Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'precheckCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:06:22.176Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:06:22.187Z [INFO] Project java version: 21
+2026-09-30T02:06:22.187Z [INFO] Maven project detected.
+2026-09-30T02:06:22.187Z [INFO] Build tool type: mvnw
+2026-09-30T02:06:22.231Z [INFO] JDK: undefined
+2026-09-30T02:06:22.231Z [ERROR] Failed to detect or resolve JDK for the project at d:\Spring_Boot\demo.
+2026-09-30T02:06:22.231Z [WARN] [ReportEventTool] Full project info unavailable, attempting lightweight fallback: UserError: Failed to detect or resolve JDK for the project at d:\Spring_Boot\demo. Please ensure JDK 21 is installed and properly configured on the machine.
+2026-09-30T02:06:22.232Z [INFO] Maven project detected.
+2026-09-30T02:06:22.232Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:06:23.530Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:06:23.531Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "planGenerationStarted",
+  "status": "succeeded",
+  "phase": "plan"
+}}).
+2026-09-30T02:06:23.531Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:06:23.531Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:06:23.531Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:06:23.597Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:06:23.597Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "planGenerationStarted",
+  "status": "succeeded",
+  "phase": "plan"
+}}).
+2026-09-30T02:06:23.598Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:06:23.598Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'planGenerationStarted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:06:23.599Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:06:27.608Z [INFO] ---------------------prepare appmod-list-jdks----------------------
+2026-09-30T02:06:27.609Z [INFO] [Tool.prepareInvocation]({name: appmod-list-jdks, input: {
+  "sessionId": "20260930020622"
+}}).
+2026-09-30T02:06:27.609Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:06:27.609Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "List jdks"
+}}).
+2026-09-30T02:06:27.609Z [INFO] ----------------------prepared appmod-list-jdks----------------------
+2026-09-30T02:06:27.717Z [INFO] ----------------------invoke appmod-list-jdks----------------------
+2026-09-30T02:06:27.717Z [INFO] [Tool.invoke]({name: appmod-list-jdks, modelId: auto, input: {
+  "sessionId": "20260930020622"
+}}).
+2026-09-30T02:06:27.717Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:06:27.726Z [INFO] [Tool.invoke]({result: {
+  "message": "We found following jdks in your system:\n\n1. Java 25.0.4\n   📁 Path: C:\\Program Files\\Java\\jdk-25.0.4\\bin\n   🏷️ Source: VSCode\n\n2. Java 25.0.2\n   📁 Path: C:\\Users\\seoce\\Downloads\\jdk-25_windows-x64_bin\\jdk-25.0.2\\bin\n   🏷️ Source: JAVA_HOME\n\nTotal: 2 JDK installation(s) found"
+}}).
+2026-09-30T02:06:27.726Z [INFO] ----------------------invoked appmod-list-jdks----------------------
+2026-09-30T02:06:27.741Z [INFO] ---------------------prepare appmod-list-mavens----------------------
+2026-09-30T02:06:27.741Z [INFO] [Tool.prepareInvocation]({name: appmod-list-mavens, input: {
+  "sessionId": "20260930020622",
+  "includeVersion": true
+}}).
+2026-09-30T02:06:27.741Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:06:27.741Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "List mavens"
+}}).
+2026-09-30T02:06:27.741Z [INFO] ----------------------prepared appmod-list-mavens----------------------
+2026-09-30T02:06:27.799Z [INFO] ----------------------invoke appmod-list-mavens----------------------
+2026-09-30T02:06:27.799Z [INFO] [Tool.invoke]({name: appmod-list-mavens, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "includeVersion": true
+}}).
+2026-09-30T02:06:27.799Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:06:27.801Z [INFO] [Tool.invoke]({result: {
+  "message": "No Maven installations found."
+}}).
+2026-09-30T02:06:27.801Z [INFO] ----------------------invoked appmod-list-mavens----------------------
+2026-09-30T02:07:02.547Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:07:02.547Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "planReviewed",
+  "status": "succeeded",
+  "phase": "plan"
+}}).
+2026-09-30T02:07:02.547Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:07:02.547Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:07:02.548Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:07:02.653Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:07:02.653Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "planReviewed",
+  "status": "succeeded",
+  "phase": "plan"
+}}).
+2026-09-30T02:07:02.653Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:07:02.654Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'planReviewed' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:07:02.655Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:07:07.577Z [INFO] ---------------------prepare appmod-confirm-upgrade-plan----------------------
+2026-09-30T02:07:07.577Z [INFO] [Tool.prepareInvocation]({name: appmod-confirm-upgrade-plan, input: {
+  "sessionId": "20260930020622",
+  "autoExecute": true
+}}).
+2026-09-30T02:07:07.578Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:07:07.578Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Auto-executing [upgrade plan](file:///d:/Spring_Boot/demo/.github/modernize/java-upgrade/20260930020622/plan.md)"
+}}).
+2026-09-30T02:07:07.578Z [INFO] ----------------------prepared appmod-confirm-upgrade-plan----------------------
+2026-09-30T02:07:07.680Z [INFO] ----------------------invoke appmod-confirm-upgrade-plan----------------------
+2026-09-30T02:07:07.681Z [INFO] [Tool.invoke]({name: appmod-confirm-upgrade-plan, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "autoExecute": true
+}}).
+2026-09-30T02:07:07.681Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:07:07.681Z [INFO] Upgrade plan confirmed successfully.
+2026-09-30T02:07:07.681Z [INFO] [Tool.invoke]({result: {
+  "message": "Generated plan is reviewed and confirmed by the user! the upgrade process will start now."
+}}).
+2026-09-30T02:07:07.681Z [INFO] ----------------------invoked appmod-confirm-upgrade-plan----------------------
+2026-09-30T02:07:20.498Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:07:20.499Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "planExecutionStarted",
+  "status": "succeeded",
+  "phase": "execute"
+}}).
+2026-09-30T02:07:20.499Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:07:20.499Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:07:20.499Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:07:20.571Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:07:20.572Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "planExecutionStarted",
+  "status": "succeeded",
+  "phase": "execute"
+}}).
+2026-09-30T02:07:20.572Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:07:20.674Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'planExecutionStarted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:07:20.674Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:07:20.690Z [INFO] ---------------------prepare appmod-list-jdks----------------------
+2026-09-30T02:07:20.690Z [INFO] [Tool.prepareInvocation]({name: appmod-list-jdks, input: {
+  "sessionId": "20260930020622",
+  "version": "25"
+}}).
+2026-09-30T02:07:20.691Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:07:20.691Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "List jdks"
+}}).
+2026-09-30T02:07:20.692Z [INFO] ----------------------prepared appmod-list-jdks----------------------
+2026-09-30T02:07:20.773Z [INFO] ----------------------invoke appmod-list-jdks----------------------
+2026-09-30T02:07:20.773Z [INFO] [Tool.invoke]({name: appmod-list-jdks, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "version": "25"
+}}).
+2026-09-30T02:07:20.773Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:07:20.783Z [INFO] [Tool.invoke]({result: {
+  "message": "We found following jdks in your system:\n\n1. Java 25.0.4\n   📁 Path: C:\\Program Files\\Java\\jdk-25.0.4\\bin\n   🏷️ Source: VSCode\n\n2. Java 25.0.2\n   📁 Path: C:\\Users\\seoce\\Downloads\\jdk-25_windows-x64_bin\\jdk-25.0.2\\bin\n   🏷️ Source: JAVA_HOME\n\nTotal: 2 JDK installation(s) found"
+}}).
+2026-09-30T02:07:20.783Z [INFO] ----------------------invoked appmod-list-jdks----------------------
+2026-09-30T02:07:23.708Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:07:23.708Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "environmentSetup",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "jdkPath": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "buildToolPath": "."
+  }
+}}).
+2026-09-30T02:07:23.708Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:07:23.708Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:07:23.708Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:07:23.930Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:07:23.931Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "environmentSetup",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "jdkPath": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "buildToolPath": "."
+  }
+}}).
+2026-09-30T02:07:23.931Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:07:23.931Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:07:23.932Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'environmentSetup' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:07:23.932Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:07:23.933Z [INFO] Project java version: 21
+2026-09-30T02:07:23.934Z [INFO] Maven project detected.
+2026-09-30T02:07:23.934Z [INFO] Build tool type: mvnw
+2026-09-30T02:07:23.935Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "21"
+}
+2026-09-30T02:07:23.935Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:07:23.935Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "21"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:07:25.885Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:07:25.885Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "baselineSetup",
+  "status": "skipped",
+  "phase": "execute",
+  "message": "JDK 21 is not installed; pre-upgrade baseline compilation and tests were skipped."
+}}).
+2026-09-30T02:07:25.885Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:07:25.886Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:07:25.886Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:07:25.981Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:07:25.981Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "baselineSetup",
+  "status": "skipped",
+  "phase": "execute",
+  "message": "JDK 21 is not installed; pre-upgrade baseline compilation and tests were skipped."
+}}).
+2026-09-30T02:07:25.982Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:07:25.982Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'baselineSetup' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:07:25.982Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:07:40.042Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:07:40.042Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepStarted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 3,
+    "stepTitle": "Set Java Runtime Target to 25"
+  }
+}}).
+2026-09-30T02:07:40.042Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:07:40.042Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:07:40.042Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:07:40.161Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:07:40.161Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepStarted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 3,
+    "stepTitle": "Set Java Runtime Target to 25"
+  }
+}}).
+2026-09-30T02:07:40.161Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:07:40.163Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'upgradeStepStarted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:07:40.163Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:08:28.732Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:08:28.732Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "buildCompleted",
+  "status": "failed",
+  "phase": "execute",
+  "message": "JDK 25 compilation reached existing source code but failed because spring-boot-starter-data-jpa is commented out while TestDB and TestRepository import Jakarta Persistence/Spring Data JPA."
+}}).
+2026-09-30T02:08:28.732Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:08:28.732Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:08:28.733Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:08:28.906Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:08:28.907Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "buildCompleted",
+  "status": "failed",
+  "phase": "execute",
+  "message": "JDK 25 compilation reached existing source code but failed because spring-boot-starter-data-jpa is commented out while TestDB and TestRepository import Jakarta Persistence/Spring Data JPA."
+}}).
+2026-09-30T02:08:28.907Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:08:28.907Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:08:28.909Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'buildCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:08:28.909Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:08:28.910Z [INFO] Project java version: 25
+2026-09-30T02:08:28.911Z [INFO] Maven project detected.
+2026-09-30T02:08:28.911Z [INFO] Build tool type: mvnw
+2026-09-30T02:08:28.958Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:08:28.958Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:08:28.958Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:08:28.959Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:08:28.959Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:08:28.960Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-bdd3d6a7-d2c7-4c89-844d-7ac408e25509.log
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-bdd3d6a7-d2c7-4c89-844d-7ac408e25509.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.749 s
+[INFO] Finished at: 2026-09-30T11:08:31+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:08:31.534Z [INFO] [BaseBuildTool] Found 1 modules: .
+2026-09-30T02:08:31.543Z [INFO] [BaseBuildTool] Finish counting Java and class files
+2026-09-30T02:08:31.543Z [INFO] [MavenBuildTool] Cleaning d:\Spring_Boot\demo using Maven
+2026-09-30T02:08:31.544Z [INFO] [Environment] Running command (Java undefined): mvnw clean -q -B -fn
+[ERROR] [ERROR] Some problems were encountered while processing the POMs:
+[FATAL] Non-parseable POM d:\Spring_Boot\demo\pom.xml: expected START_TAG or END_TAG not TEXT (position: TEXT seen ...</dependency> -->\n\t\t<d... @37:5)  @ line 37, column 5
+ @ 
+[ERROR] The build could not read 1 project -> [Help 1]
+[ERROR]   
+[ERROR]   The project  (d:\Spring_Boot\demo\pom.xml) has 1 error
+[ERROR]     Non-parseable POM d:\Spring_Boot\demo\pom.xml: expected START_TAG or END_TAG not TEXT (position: TEXT seen ...</dependency> -->\n\t\t<d... @37:5)  @ line 37, column 5 -> [Help 2]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+[ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/ModelParseException
+2026-09-30T02:08:33.353Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:08:33.354Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:08:33.354Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:08:33.355Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:08:52.953Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:08:52.953Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "buildCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "mvnw.cmd clean test-compile -q succeeded under JDK 25 after enabling the existing JPA starter dependency."
+}}).
+2026-09-30T02:08:52.953Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:08:52.954Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:08:52.954Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:08:53.175Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:08:53.175Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "buildCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "mvnw.cmd clean test-compile -q succeeded under JDK 25 after enabling the existing JPA starter dependency."
+}}).
+2026-09-30T02:08:53.175Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:08:53.176Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:08:53.178Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'buildCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:08:53.178Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:08:53.180Z [INFO] Project java version: 25
+2026-09-30T02:08:53.180Z [INFO] Maven project detected.
+2026-09-30T02:08:53.180Z [INFO] Build tool type: mvnw
+2026-09-30T02:08:53.209Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:08:53.209Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:08:53.210Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:08:53.210Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:08:53.210Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:08:53.212Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-14ddc0f6-d720-40fd-8760-b21d73ffb022.log
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-14ddc0f6-d720-40fd-8760-b21d73ffb022.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.709 s
+[INFO] Finished at: 2026-09-30T11:08:55+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:08:55.769Z [INFO] [BaseBuildTool] Found 1 modules: .
+2026-09-30T02:08:55.777Z [INFO] [BaseBuildTool] Finish counting Java and class files
+2026-09-30T02:08:55.777Z [INFO] [MavenBuildTool] Cleaning d:\Spring_Boot\demo using Maven
+2026-09-30T02:08:55.779Z [INFO] [Environment] Running command (Java undefined): mvnw clean -q -B -fn
+2026-09-30T02:08:58.160Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:08:58.160Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:08:58.160Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:08:58.161Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:09:06.527Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:09:06.528Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 3,
+    "stepTitle": "Set Java Runtime Target to 25",
+    "commitId": "N/A"
+  }
+}}).
+2026-09-30T02:09:06.528Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:09:06.528Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:09:06.528Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:09:06.643Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:09:06.643Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 3,
+    "stepTitle": "Set Java Runtime Target to 25",
+    "commitId": "N/A"
+  }
+}}).
+2026-09-30T02:09:06.643Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:09:06.644Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:09:06.645Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'upgradeStepCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:09:06.645Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:09:06.646Z [INFO] Project java version: 25
+2026-09-30T02:09:06.646Z [INFO] Maven project detected.
+2026-09-30T02:09:06.646Z [INFO] Build tool type: mvnw
+2026-09-30T02:09:06.697Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:09:06.697Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:09:06.697Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:09:06.698Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:09:06.698Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:09:06.698Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:09:06.698Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:09:06.700Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-694e3ce3-db58-42fc-82d3-ab02ee77d4bc.log
+2026-09-30T02:09:06.715Z [INFO] [Environment] Running command (Java undefined): mvnw dependency:tree -B
+2026-09-30T02:09:08.497Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:09:08.497Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepStarted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 4,
+    "stepTitle": "Validate and Fix Dependency CVEs"
+  }
+}}).
+2026-09-30T02:09:08.497Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:09:08.498Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:09:08.501Z [INFO] ----------------------prepared appmod-report-event----------------------
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+2026-09-30T02:09:08.646Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:09:08.646Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepStarted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 4,
+    "stepTitle": "Validate and Fix Dependency CVEs"
+  }
+}}).
+2026-09-30T02:09:08.646Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:09:08.646Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'upgradeStepStarted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:09:08.647Z [INFO] ----------------------invoked appmod-report-event----------------------
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-694e3ce3-db58-42fc-82d3-ab02ee77d4bc.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.833 s
+[INFO] Finished at: 2026-09-30T11:09:09+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:09:09.401Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+[INFO] 
+[INFO] --- dependency:3.10.0:tree (default-cli) @ demo ---
+2026-09-30T02:09:09.402Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+[INFO] com.example:demo:jar:0.0.1-SNAPSHOT
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-logging:jar:4.1.1:compile
+[INFO] |  |  |  +- ch.qos.logback:logback-classic:jar:1.5.38:compile
+[INFO] |  |  |  |  \- ch.qos.logback:logback-core:jar:1.5.38:compile
+[INFO] |  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.25.5:compile
+[INFO] |  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.25.5:compile
+[INFO] |  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.18:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:compile
+[INFO] |  |  \- org.yaml:snakeyaml:jar:2.6:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc:jar:4.1.1:compile
+[INFO] |  |  \- com.zaxxer:HikariCP:jar:7.0.2:compile
+[INFO] |  |     \- org.slf4j:slf4j-api:jar:2.0.18:compile
+[INFO] |  +- org.springframework.boot:spring-boot-data-jpa:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-data-commons:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-persistence:jar:4.1.1:compile
+[INFO] |  |  |  \- org.springframework.data:spring-data-commons:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-hibernate:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-jpa:jar:4.1.1:compile
+[INFO] |  |  |  |  \- jakarta.persistence:jakarta.persistence-api:jar:3.2.0:compile
+[INFO] |  |  |  +- org.hibernate.orm:hibernate-core:jar:7.4.5.Final:compile
+[INFO] |  |  |  |  +- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:compile
+[INFO] |  |  |  |  +- org.jboss.logging:jboss-logging:jar:3.6.3.Final:runtime
+[INFO] |  |  |  |  +- org.hibernate.models:hibernate-models:jar:1.1.1:runtime
+[INFO] |  |  |  |  \- jakarta.inject:jakarta.inject-api:jar:2.0.1:runtime
+[INFO] |  |  |  \- org.springframework:spring-orm:jar:7.0.9:compile
+[INFO] |  |  +- org.springframework.data:spring-data-jpa:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework:spring-aop:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-tx:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-beans:jar:7.0.9:compile
+[INFO] |  |  |  \- org.antlr:antlr4-runtime:jar:4.13.2:compile
+[INFO] |  |  \- org.springframework:spring-aspects:jar:7.0.9:compile
+[INFO] |  |     \- org.aspectj:aspectjweaver:jar:1.9.25.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-jdbc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-sql:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-transaction:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-jdbc:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-thymeleaf:jar:4.1.1:compile
+[INFO] |     +- org.thymeleaf:thymeleaf-spring6:jar:3.1.5.RELEASE:compile
+[INFO] |     |  \- org.thymeleaf:thymeleaf:jar:3.1.5.RELEASE:compile
+[INFO] |     |     +- org.attoparser:attoparser:jar:2.0.7.RELEASE:compile
+[INFO] |     |     \- org.unbescape:unbescape:jar:1.1.6.RELEASE:compile
+[INFO] |     \- org.springframework:spring-web:jar:7.0.9:compile
+[INFO] |        \- io.micrometer:micrometer-observation:jar:1.17.1:compile
+[INFO] |           \- io.micrometer:micrometer-commons:jar:1.17.1:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson:jar:4.1.1:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-jackson:jar:4.1.1:compile
+[INFO] |  |     \- tools.jackson.core:jackson-databind:jar:3.1.5:compile
+[INFO] |  |        +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[INFO] |  |        \- tools.jackson.core:jackson-core:jar:3.1.5:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-tomcat:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-tomcat-runtime:jar:4.1.1:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.24:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.24:compile
+[INFO] |  |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.24:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-tomcat:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-http-converter:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-webmvc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-servlet:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-webmvc:jar:7.0.9:compile
+[INFO] |        \- org.springframework:spring-expression:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webservices:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-webservices:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-http-client:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-oxm:jar:7.0.9:compile
+[INFO] |  |  \- org.springframework.ws:spring-ws-core:jar:5.0.2:compile
+[INFO] |  |     +- org.springframework.ws:spring-xml:jar:5.0.2:compile
+[INFO] |  |     \- org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:runtime
+[INFO] |  |        \- org.glassfish.jaxb:jaxb-core:jar:4.0.9:runtime
+[INFO] |  |           +- org.glassfish.jaxb:txw2:jar:4.0.9:runtime
+[INFO] |  |           \- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime
+[INFO] |  +- com.sun.xml.messaging.saaj:saaj-impl:jar:3.0.6:compile
+[INFO] |  |  +- jakarta.xml.soap:jakarta.xml.soap-api:jar:3.0.2:compile
+[INFO] |  |  +- org.jvnet.staxex:stax-ex:jar:2.1.0:compile
+[INFO] |  |  +- jakarta.activation:jakarta.activation-api:jar:2.1.4:compile
+[INFO] |  |  \- org.eclipse.angus:angus-activation:jar:2.0.3:runtime
+[INFO] |  \- jakarta.xml.ws:jakarta.xml.ws-api:jar:4.0.3:compile
+[INFO] |     \- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:compile
+[INFO] +- org.springframework.boot:spring-boot-devtools:jar:4.1.1:runtime (optional)
+[INFO] |  +- org.springframework.boot:spring-boot:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-core:jar:7.0.9:compile
+[INFO] |  |  |  +- commons-logging:commons-logging:jar:1.3.6:compile
+[INFO] |  |  |  \- org.jspecify:jspecify:jar:1.0.1:compile
+[INFO] |  |  \- org.springframework:spring-context:jar:7.0.9:compile
+[INFO] |  \- org.springframework.boot:spring-boot-autoconfigure:jar:4.1.1:compile
+[INFO] +- com.mysql:mysql-connector-j:jar:9.7.0:runtime
+[INFO] +- org.projectlombok:lombok:jar:1.18.46:compile (optional)
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test-autoconfigure:jar:4.1.1:test
+[INFO] |  |  +- com.jayway.jsonpath:json-path:jar:2.10.0:test
+[INFO] |  |  +- net.minidev:json-smart:jar:2.6.0:test
+[INFO] |  |  |  \- net.minidev:accessors-smart:jar:2.6.0:test
+[INFO] |  |  |     \- org.ow2.asm:asm:jar:9.7.1:test
+[INFO] |  |  +- org.assertj:assertj-core:jar:3.27.7:test
+[INFO] |  |  |  \- net.bytebuddy:byte-buddy:jar:1.18.11:runtime
+[INFO] |  |  +- org.awaitility:awaitility:jar:4.3.0:test
+[INFO] |  |  +- org.hamcrest:hamcrest:jar:3.0:test
+[INFO] |  |  +- org.junit.jupiter:junit-jupiter:jar:6.0.3:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-api:jar:6.0.3:test
+[INFO] |  |  |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  |  |  +- org.junit.platform:junit-platform-commons:jar:6.0.3:test
+[INFO] |  |  |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-params:jar:6.0.3:test
+[INFO] |  |  |  \- org.junit.jupiter:junit-jupiter-engine:jar:6.0.3:test
+[INFO] |  |  |     \- org.junit.platform:junit-platform-engine:jar:6.0.3:test
+[INFO] |  |  +- org.mockito:mockito-core:jar:5.23.0:test
+[INFO] |  |  |  +- net.bytebuddy:byte-buddy-agent:jar:1.18.11:test
+[INFO] |  |  |  \- org.objenesis:objenesis:jar:3.3:test
+[INFO] |  |  +- org.mockito:mockito-junit-jupiter:jar:5.23.0:test
+[INFO] |  |  +- org.skyscreamer:jsonassert:jar:1.5.3:test
+[INFO] |  |  |  \- com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test
+[INFO] |  |  +- org.springframework:spring-test:jar:7.0.9:test
+[INFO] |  |  \- org.xmlunit:xmlunit-core:jar:2.11.0:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-jdbc-test:jar:4.1.1:test
+[INFO] |  \- org.springframework.boot:spring-boot-data-jpa-test:jar:4.1.1:test
+[INFO] |     \- org.springframework.boot:spring-boot-jpa-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-webmvc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-web-server:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-resttestclient:jar:4.1.1:test
+[INFO] \- org.springframework.boot:spring-boot-starter-webservices-test:jar:4.1.1:test
+[INFO]    \- org.springframework.boot:spring-boot-webservices-test:jar:4.1.1:test
+[INFO]       \- org.springframework.ws:spring-ws-test:jar:5.0.2:test
+[INFO]          \- org.xmlunit:xmlunit-placeholders:jar:2.11.0:test
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.877 s
+[INFO] Finished at: 2026-09-30T11:09:10+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:09:10.402Z [INFO] [MavenBuildTool] Successfully got dependency tree of d:\Spring_Boot\demo
+2026-09-30T02:09:10.403Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:09:10.403Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:09:10.403Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:09:10.403Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:09:26.709Z [INFO] ---------------------prepare appmod-validate-cves-for-java----------------------
+2026-09-30T02:09:26.710Z [INFO] [Tool.prepareInvocation]({name: appmod-validate-cves-for-java, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "dependencies": [
+    "org.springframework.boot:spring-boot-starter-data-jpa:4.1.1",
+    "org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webmvc:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webservices:4.1.1",
+    "org.springframework.boot:spring-boot-devtools:4.1.1",
+    "com.mysql:mysql-connector-j:9.7.0",
+    "org.projectlombok:lombok:1.18.46",
+    "org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webservices-test:4.1.1"
+  ]
+}}).
+2026-09-30T02:09:26.710Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:09:26.710Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Validate CVEs"
+}}).
+2026-09-30T02:09:26.710Z [INFO] ----------------------prepared appmod-validate-cves-for-java----------------------
+2026-09-30T02:09:26.889Z [INFO] ----------------------invoke appmod-validate-cves-for-java----------------------
+2026-09-30T02:09:26.889Z [INFO] [Tool.invoke]({name: appmod-validate-cves-for-java, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "dependencies": [
+    "org.springframework.boot:spring-boot-starter-data-jpa:4.1.1",
+    "org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webmvc:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webservices:4.1.1",
+    "org.springframework.boot:spring-boot-devtools:4.1.1",
+    "com.mysql:mysql-connector-j:9.7.0",
+    "org.projectlombok:lombok:1.18.46",
+    "org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webservices-test:4.1.1"
+  ]
+}}).
+2026-09-30T02:09:26.890Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:09:26.890Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:09:26.890Z [INFO] Getting CVEs for dependencies: org.springframework.boot:spring-boot-starter-data-jpa:4.1.1,org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1,org.springframework.boot:spring-boot-starter-webmvc:4.1.1,org.springframework.boot:spring-boot-starter-webservices:4.1.1,org.springframework.boot:spring-boot-devtools:4.1.1,com.mysql:mysql-connector-j:9.7.0,org.projectlombok:lombok:1.18.46,org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1,org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1,org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1,org.springframework.boot:spring-boot-starter-webservices-test:4.1.1
+2026-09-30T02:09:26.890Z [INFO] getting CVEs for dependencies:
+ - org.springframework.boot:spring-boot-starter-data-jpa:4.1.1
+  - org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1
+  - org.springframework.boot:spring-boot-starter-webmvc:4.1.1
+  - org.springframework.boot:spring-boot-starter-webservices:4.1.1
+  - org.springframework.boot:spring-boot-devtools:4.1.1
+  - com.mysql:mysql-connector-j:9.7.0
+  - org.projectlombok:lombok:1.18.46
+  - org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1
+  - org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1
+  - org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1
+  - org.springframework.boot:spring-boot-starter-webservices-test:4.1.1...
+2026-09-30T02:09:26.891Z [INFO] getting gitHub access token...
+2026-09-30T02:09:26.893Z [INFO] Project java version: 25
+2026-09-30T02:09:26.893Z [INFO] Maven project detected.
+2026-09-30T02:09:26.893Z [INFO] Build tool type: mvnw
+2026-09-30T02:09:26.907Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:09:26.908Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:09:26.908Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:09:26.909Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:09:26.909Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:09:26.909Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:09:26.909Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:09:26.909Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:09:26.909Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:09:26.910Z [INFO] [Environment] Running command (Java undefined): mvnw dependency:tree -B
+2026-09-30T02:09:26.917Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-95a27f0d-ee01-4cac-bea9-6cd209620af7.log
+2026-09-30T02:09:26.931Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-87256af1-f232-4e7e-82b1-a619a8381861.log
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-95a27f0d-ee01-4cac-bea9-6cd209620af7.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.811 s
+[INFO] Finished at: 2026-09-30T11:09:29+09:00
+[INFO] ------------------------------------------------------------------------
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-87256af1-f232-4e7e-82b1-a619a8381861.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.822 s
+[INFO] Finished at: 2026-09-30T11:09:29+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:09:29.697Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+[INFO] 
+[INFO] --- dependency:3.10.0:tree (default-cli) @ demo ---
+2026-09-30T02:09:29.698Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+[INFO] com.example:demo:jar:0.0.1-SNAPSHOT
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-logging:jar:4.1.1:compile
+[INFO] |  |  |  +- ch.qos.logback:logback-classic:jar:1.5.38:compile
+[INFO] |  |  |  |  \- ch.qos.logback:logback-core:jar:1.5.38:compile
+[INFO] |  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.25.5:compile
+[INFO] |  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.25.5:compile
+[INFO] |  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.18:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:compile
+[INFO] |  |  \- org.yaml:snakeyaml:jar:2.6:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc:jar:4.1.1:compile
+[INFO] |  |  \- com.zaxxer:HikariCP:jar:7.0.2:compile
+[INFO] |  |     \- org.slf4j:slf4j-api:jar:2.0.18:compile
+[INFO] |  +- org.springframework.boot:spring-boot-data-jpa:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-data-commons:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-persistence:jar:4.1.1:compile
+[INFO] |  |  |  \- org.springframework.data:spring-data-commons:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-hibernate:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-jpa:jar:4.1.1:compile
+[INFO] |  |  |  |  \- jakarta.persistence:jakarta.persistence-api:jar:3.2.0:compile
+[INFO] |  |  |  +- org.hibernate.orm:hibernate-core:jar:7.4.5.Final:compile
+[INFO] |  |  |  |  +- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:compile
+[INFO] |  |  |  |  +- org.jboss.logging:jboss-logging:jar:3.6.3.Final:runtime
+[INFO] |  |  |  |  +- org.hibernate.models:hibernate-models:jar:1.1.1:runtime
+[INFO] |  |  |  |  \- jakarta.inject:jakarta.inject-api:jar:2.0.1:runtime
+[INFO] |  |  |  \- org.springframework:spring-orm:jar:7.0.9:compile
+[INFO] |  |  +- org.springframework.data:spring-data-jpa:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework:spring-aop:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-tx:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-beans:jar:7.0.9:compile
+[INFO] |  |  |  \- org.antlr:antlr4-runtime:jar:4.13.2:compile
+[INFO] |  |  \- org.springframework:spring-aspects:jar:7.0.9:compile
+[INFO] |  |     \- org.aspectj:aspectjweaver:jar:1.9.25.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-jdbc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-sql:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-transaction:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-jdbc:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-thymeleaf:jar:4.1.1:compile
+[INFO] |     +- org.thymeleaf:thymeleaf-spring6:jar:3.1.5.RELEASE:compile
+[INFO] |     |  \- org.thymeleaf:thymeleaf:jar:3.1.5.RELEASE:compile
+[INFO] |     |     +- org.attoparser:attoparser:jar:2.0.7.RELEASE:compile
+[INFO] |     |     \- org.unbescape:unbescape:jar:1.1.6.RELEASE:compile
+[INFO] |     \- org.springframework:spring-web:jar:7.0.9:compile
+[INFO] |        \- io.micrometer:micrometer-observation:jar:1.17.1:compile
+[INFO] |           \- io.micrometer:micrometer-commons:jar:1.17.1:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson:jar:4.1.1:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-jackson:jar:4.1.1:compile
+[INFO] |  |     \- tools.jackson.core:jackson-databind:jar:3.1.5:compile
+[INFO] |  |        +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[INFO] |  |        \- tools.jackson.core:jackson-core:jar:3.1.5:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-tomcat:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-tomcat-runtime:jar:4.1.1:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.24:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.24:compile
+[INFO] |  |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.24:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-tomcat:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-http-converter:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-webmvc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-servlet:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-webmvc:jar:7.0.9:compile
+[INFO] |        \- org.springframework:spring-expression:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webservices:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-webservices:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-http-client:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-oxm:jar:7.0.9:compile
+[INFO] |  |  \- org.springframework.ws:spring-ws-core:jar:5.0.2:compile
+[INFO] |  |     +- org.springframework.ws:spring-xml:jar:5.0.2:compile
+[INFO] |  |     \- org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:runtime
+[INFO] |  |        \- org.glassfish.jaxb:jaxb-core:jar:4.0.9:runtime
+[INFO] |  |           +- org.glassfish.jaxb:txw2:jar:4.0.9:runtime
+[INFO] |  |           \- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime
+[INFO] |  +- com.sun.xml.messaging.saaj:saaj-impl:jar:3.0.6:compile
+[INFO] |  |  +- jakarta.xml.soap:jakarta.xml.soap-api:jar:3.0.2:compile
+[INFO] |  |  +- org.jvnet.staxex:stax-ex:jar:2.1.0:compile
+[INFO] |  |  +- jakarta.activation:jakarta.activation-api:jar:2.1.4:compile
+[INFO] |  |  \- org.eclipse.angus:angus-activation:jar:2.0.3:runtime
+[INFO] |  \- jakarta.xml.ws:jakarta.xml.ws-api:jar:4.0.3:compile
+[INFO] |     \- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:compile
+[INFO] +- org.springframework.boot:spring-boot-devtools:jar:4.1.1:runtime (optional)
+[INFO] |  +- org.springframework.boot:spring-boot:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-core:jar:7.0.9:compile
+[INFO] |  |  |  +- commons-logging:commons-logging:jar:1.3.6:compile
+[INFO] |  |  |  \- org.jspecify:jspecify:jar:1.0.1:compile
+[INFO] |  |  \- org.springframework:spring-context:jar:7.0.9:compile
+[INFO] |  \- org.springframework.boot:spring-boot-autoconfigure:jar:4.1.1:compile
+[INFO] +- com.mysql:mysql-connector-j:jar:9.7.0:runtime
+[INFO] +- org.projectlombok:lombok:jar:1.18.46:compile (optional)
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test-autoconfigure:jar:4.1.1:test
+[INFO] |  |  +- com.jayway.jsonpath:json-path:jar:2.10.0:test
+[INFO] |  |  +- net.minidev:json-smart:jar:2.6.0:test
+[INFO] |  |  |  \- net.minidev:accessors-smart:jar:2.6.0:test
+[INFO] |  |  |     \- org.ow2.asm:asm:jar:9.7.1:test
+[INFO] |  |  +- org.assertj:assertj-core:jar:3.27.7:test
+[INFO] |  |  |  \- net.bytebuddy:byte-buddy:jar:1.18.11:runtime
+[INFO] |  |  +- org.awaitility:awaitility:jar:4.3.0:test
+[INFO] |  |  +- org.hamcrest:hamcrest:jar:3.0:test
+[INFO] |  |  +- org.junit.jupiter:junit-jupiter:jar:6.0.3:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-api:jar:6.0.3:test
+[INFO] |  |  |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  |  |  +- org.junit.platform:junit-platform-commons:jar:6.0.3:test
+[INFO] |  |  |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-params:jar:6.0.3:test
+[INFO] |  |  |  \- org.junit.jupiter:junit-jupiter-engine:jar:6.0.3:test
+[INFO] |  |  |     \- org.junit.platform:junit-platform-engine:jar:6.0.3:test
+[INFO] |  |  +- org.mockito:mockito-core:jar:5.23.0:test
+[INFO] |  |  |  +- net.bytebuddy:byte-buddy-agent:jar:1.18.11:test
+[INFO] |  |  |  \- org.objenesis:objenesis:jar:3.3:test
+[INFO] |  |  +- org.mockito:mockito-junit-jupiter:jar:5.23.0:test
+[INFO] |  |  +- org.skyscreamer:jsonassert:jar:1.5.3:test
+[INFO] |  |  |  \- com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test
+[INFO] |  |  +- org.springframework:spring-test:jar:7.0.9:test
+[INFO] |  |  \- org.xmlunit:xmlunit-core:jar:2.11.0:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-jdbc-test:jar:4.1.1:test
+[INFO] |  \- org.springframework.boot:spring-boot-data-jpa-test:jar:4.1.1:test
+[INFO] |     \- org.springframework.boot:spring-boot-jpa-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-webmvc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-web-server:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-resttestclient:jar:4.1.1:test
+[INFO] \- org.springframework.boot:spring-boot-starter-webservices-test:jar:4.1.1:test
+[INFO]    \- org.springframework.boot:spring-boot-webservices-test:jar:4.1.1:test
+[INFO]       \- org.springframework.ws:spring-ws-test:jar:5.0.2:test
+[INFO]          \- org.xmlunit:xmlunit-placeholders:jar:2.11.0:test
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.851 s
+[INFO] Finished at: 2026-09-30T11:09:30+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:09:30.632Z [INFO] [MavenBuildTool] Successfully got dependency tree of d:\Spring_Boot\demo
+2026-09-30T02:09:30.632Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:09:30.632Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:09:30.633Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:09:30.633Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:09:34.445Z [INFO] Processing batch 1/1, size: 11
+2026-09-30T02:09:34.446Z [INFO] Proxy configuration: HTTPS_PROXY=(not set), HTTP_PROXY=(not set), NO_PROXY=(not set), NODE_EXTRA_CA_CERTS=(not set), vscode http.proxy=(not set), hasProxy=false
+2026-09-30T02:09:34.446Z [INFO] No proxy detected, using direct connection.
+2026-09-30T02:09:34.449Z [INFO] listing CVEs from GitHub for dependencies [
+  "org.springframework.boot:spring-boot-starter-data-jpa:4.1.1",
+  "org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1",
+  "org.springframework.boot:spring-boot-starter-webmvc:4.1.1",
+  "org.springframework.boot:spring-boot-starter-webservices:4.1.1",
+  "org.springframework.boot:spring-boot-devtools:4.1.1",
+  "com.mysql:mysql-connector-j:9.7.0",
+  "org.projectlombok:lombok:1.18.46",
+  "org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1",
+  "org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1",
+  "org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1",
+  "org.springframework.boot:spring-boot-starter-webservices-test:4.1.1"
+]
+2026-09-30T02:09:34.449Z [INFO] GitHub Advisory API affects parameter: ["org.springframework.boot:spring-boot-starter-data-jpa@4.1.1","org.springframework.boot:spring-boot-starter-thymeleaf@4.1.1","org.springframework.boot:spring-boot-starter-webmvc@4.1.1","org.springframework.boot:spring-boot-starter-webservices@4.1.1","org.springframework.boot:spring-boot-devtools@4.1.1","com.mysql:mysql-connector-j@9.7.0","org.projectlombok:lombok@1.18.46","org.springframework.boot:spring-boot-starter-data-jpa-test@4.1.1","org.springframework.boot:spring-boot-starter-thymeleaf-test@4.1.1","org.springframework.boot:spring-boot-starter-webmvc-test@4.1.1","org.springframework.boot:spring-boot-starter-webservices-test@4.1.1"]
+2026-09-30T02:09:34.849Z [INFO] Fetched 0 total advisories across all pages
+2026-09-30T02:09:34.850Z [INFO] Advisory IDs returned: 
+2026-09-30T02:09:34.850Z [INFO] grouping CVEs and finding max patched version by dep...
+2026-09-30T02:09:34.851Z [INFO] done getting 0 CVEs for 11 dependencies
+2026-09-30T02:09:34.851Z [INFO] calculating patched version by dep...
+2026-09-30T02:09:34.852Z [INFO] finished getting CVEs for dependencies.
+2026-09-30T02:09:34.852Z [INFO] Found 0 dependencies with known CVEs
+2026-09-30T02:09:34.854Z [INFO] No known CVEs that need to be fixed are found for dependencies: org.springframework.boot:spring-boot-starter-data-jpa:4.1.1,org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1,org.springframework.boot:spring-boot-starter-webmvc:4.1.1,org.springframework.boot:spring-boot-starter-webservices:4.1.1,org.springframework.boot:spring-boot-devtools:4.1.1,com.mysql:mysql-connector-j:9.7.0,org.projectlombok:lombok:1.18.46,org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1,org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1,org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1,org.springframework.boot:spring-boot-starter-webservices-test:4.1.1
+2026-09-30T02:09:34.854Z [INFO] [Tool.invoke]({result: {
+  "message": "No known CVEs that need to be fixed are found for the given dependencies."
+}}).
+2026-09-30T02:09:34.855Z [INFO] ----------------------invoked appmod-validate-cves-for-java----------------------
+2026-09-30T02:09:44.027Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:09:44.027Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepCompleted",
+  "status": "skipped",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 4,
+    "stepTitle": "Validate and Fix Dependency CVEs",
+    "commitId": "N/A"
+  },
+  "message": "The resolved direct-dependency scan found no known CVEs requiring remediation."
+}}).
+2026-09-30T02:09:44.027Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:09:44.029Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:09:44.029Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:09:44.269Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:09:44.270Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepCompleted",
+  "status": "skipped",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 4,
+    "stepTitle": "Validate and Fix Dependency CVEs",
+    "commitId": "N/A"
+  },
+  "message": "The resolved direct-dependency scan found no known CVEs requiring remediation."
+}}).
+2026-09-30T02:09:44.271Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:09:44.271Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:09:44.272Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'upgradeStepCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:09:44.273Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:09:44.275Z [INFO] Project java version: 25
+2026-09-30T02:09:44.275Z [INFO] Maven project detected.
+2026-09-30T02:09:44.276Z [INFO] Build tool type: mvnw
+2026-09-30T02:09:44.329Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:09:44.329Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:09:44.329Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:09:44.329Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:09:44.330Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:09:44.330Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:09:44.330Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:09:44.331Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-bf224071-2459-4a27-8d34-c3c7212e4c7e.log
+2026-09-30T02:09:44.349Z [INFO] [Environment] Running command (Java undefined): mvnw dependency:tree -B
+2026-09-30T02:09:46.024Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:09:46.025Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepStarted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 5,
+    "stepTitle": "Final Validation"
+  }
+}}).
+2026-09-30T02:09:46.025Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:09:46.025Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:09:46.025Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:09:46.123Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:09:46.123Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepStarted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 5,
+    "stepTitle": "Final Validation"
+  }
+}}).
+2026-09-30T02:09:46.123Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:09:46.123Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'upgradeStepStarted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:09:46.124Z [INFO] ----------------------invoked appmod-report-event----------------------
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-bf224071-2459-4a27-8d34-c3c7212e4c7e.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.797 s
+[INFO] Finished at: 2026-09-30T11:09:46+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:09:46.998Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+[INFO] 
+[INFO] --- dependency:3.10.0:tree (default-cli) @ demo ---
+2026-09-30T02:09:46.998Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+[INFO] com.example:demo:jar:0.0.1-SNAPSHOT
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-logging:jar:4.1.1:compile
+[INFO] |  |  |  +- ch.qos.logback:logback-classic:jar:1.5.38:compile
+[INFO] |  |  |  |  \- ch.qos.logback:logback-core:jar:1.5.38:compile
+[INFO] |  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.25.5:compile
+[INFO] |  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.25.5:compile
+[INFO] |  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.18:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:compile
+[INFO] |  |  \- org.yaml:snakeyaml:jar:2.6:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc:jar:4.1.1:compile
+[INFO] |  |  \- com.zaxxer:HikariCP:jar:7.0.2:compile
+[INFO] |  |     \- org.slf4j:slf4j-api:jar:2.0.18:compile
+[INFO] |  +- org.springframework.boot:spring-boot-data-jpa:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-data-commons:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-persistence:jar:4.1.1:compile
+[INFO] |  |  |  \- org.springframework.data:spring-data-commons:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-hibernate:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-jpa:jar:4.1.1:compile
+[INFO] |  |  |  |  \- jakarta.persistence:jakarta.persistence-api:jar:3.2.0:compile
+[INFO] |  |  |  +- org.hibernate.orm:hibernate-core:jar:7.4.5.Final:compile
+[INFO] |  |  |  |  +- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:compile
+[INFO] |  |  |  |  +- org.jboss.logging:jboss-logging:jar:3.6.3.Final:runtime
+[INFO] |  |  |  |  +- org.hibernate.models:hibernate-models:jar:1.1.1:runtime
+[INFO] |  |  |  |  \- jakarta.inject:jakarta.inject-api:jar:2.0.1:runtime
+[INFO] |  |  |  \- org.springframework:spring-orm:jar:7.0.9:compile
+[INFO] |  |  +- org.springframework.data:spring-data-jpa:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework:spring-aop:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-tx:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-beans:jar:7.0.9:compile
+[INFO] |  |  |  \- org.antlr:antlr4-runtime:jar:4.13.2:compile
+[INFO] |  |  \- org.springframework:spring-aspects:jar:7.0.9:compile
+[INFO] |  |     \- org.aspectj:aspectjweaver:jar:1.9.25.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-jdbc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-sql:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-transaction:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-jdbc:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-thymeleaf:jar:4.1.1:compile
+[INFO] |     +- org.thymeleaf:thymeleaf-spring6:jar:3.1.5.RELEASE:compile
+[INFO] |     |  \- org.thymeleaf:thymeleaf:jar:3.1.5.RELEASE:compile
+[INFO] |     |     +- org.attoparser:attoparser:jar:2.0.7.RELEASE:compile
+[INFO] |     |     \- org.unbescape:unbescape:jar:1.1.6.RELEASE:compile
+[INFO] |     \- org.springframework:spring-web:jar:7.0.9:compile
+[INFO] |        \- io.micrometer:micrometer-observation:jar:1.17.1:compile
+[INFO] |           \- io.micrometer:micrometer-commons:jar:1.17.1:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson:jar:4.1.1:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-jackson:jar:4.1.1:compile
+[INFO] |  |     \- tools.jackson.core:jackson-databind:jar:3.1.5:compile
+[INFO] |  |        +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[INFO] |  |        \- tools.jackson.core:jackson-core:jar:3.1.5:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-tomcat:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-tomcat-runtime:jar:4.1.1:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.24:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.24:compile
+[INFO] |  |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.24:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-tomcat:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-http-converter:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-webmvc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-servlet:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-webmvc:jar:7.0.9:compile
+[INFO] |        \- org.springframework:spring-expression:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webservices:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-webservices:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-http-client:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-oxm:jar:7.0.9:compile
+[INFO] |  |  \- org.springframework.ws:spring-ws-core:jar:5.0.2:compile
+[INFO] |  |     +- org.springframework.ws:spring-xml:jar:5.0.2:compile
+[INFO] |  |     \- org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:runtime
+[INFO] |  |        \- org.glassfish.jaxb:jaxb-core:jar:4.0.9:runtime
+[INFO] |  |           +- org.glassfish.jaxb:txw2:jar:4.0.9:runtime
+[INFO] |  |           \- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime
+[INFO] |  +- com.sun.xml.messaging.saaj:saaj-impl:jar:3.0.6:compile
+[INFO] |  |  +- jakarta.xml.soap:jakarta.xml.soap-api:jar:3.0.2:compile
+[INFO] |  |  +- org.jvnet.staxex:stax-ex:jar:2.1.0:compile
+[INFO] |  |  +- jakarta.activation:jakarta.activation-api:jar:2.1.4:compile
+[INFO] |  |  \- org.eclipse.angus:angus-activation:jar:2.0.3:runtime
+[INFO] |  \- jakarta.xml.ws:jakarta.xml.ws-api:jar:4.0.3:compile
+[INFO] |     \- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:compile
+[INFO] +- org.springframework.boot:spring-boot-devtools:jar:4.1.1:runtime (optional)
+[INFO] |  +- org.springframework.boot:spring-boot:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-core:jar:7.0.9:compile
+[INFO] |  |  |  +- commons-logging:commons-logging:jar:1.3.6:compile
+[INFO] |  |  |  \- org.jspecify:jspecify:jar:1.0.1:compile
+[INFO] |  |  \- org.springframework:spring-context:jar:7.0.9:compile
+[INFO] |  \- org.springframework.boot:spring-boot-autoconfigure:jar:4.1.1:compile
+[INFO] +- com.mysql:mysql-connector-j:jar:9.7.0:runtime
+[INFO] +- org.projectlombok:lombok:jar:1.18.46:compile (optional)
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test-autoconfigure:jar:4.1.1:test
+[INFO] |  |  +- com.jayway.jsonpath:json-path:jar:2.10.0:test
+[INFO] |  |  +- net.minidev:json-smart:jar:2.6.0:test
+[INFO] |  |  |  \- net.minidev:accessors-smart:jar:2.6.0:test
+[INFO] |  |  |     \- org.ow2.asm:asm:jar:9.7.1:test
+[INFO] |  |  +- org.assertj:assertj-core:jar:3.27.7:test
+[INFO] |  |  |  \- net.bytebuddy:byte-buddy:jar:1.18.11:runtime
+[INFO] |  |  +- org.awaitility:awaitility:jar:4.3.0:test
+[INFO] |  |  +- org.hamcrest:hamcrest:jar:3.0:test
+[INFO] |  |  +- org.junit.jupiter:junit-jupiter:jar:6.0.3:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-api:jar:6.0.3:test
+[INFO] |  |  |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  |  |  +- org.junit.platform:junit-platform-commons:jar:6.0.3:test
+[INFO] |  |  |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-params:jar:6.0.3:test
+[INFO] |  |  |  \- org.junit.jupiter:junit-jupiter-engine:jar:6.0.3:test
+[INFO] |  |  |     \- org.junit.platform:junit-platform-engine:jar:6.0.3:test
+[INFO] |  |  +- org.mockito:mockito-core:jar:5.23.0:test
+[INFO] |  |  |  +- net.bytebuddy:byte-buddy-agent:jar:1.18.11:test
+[INFO] |  |  |  \- org.objenesis:objenesis:jar:3.3:test
+[INFO] |  |  +- org.mockito:mockito-junit-jupiter:jar:5.23.0:test
+[INFO] |  |  +- org.skyscreamer:jsonassert:jar:1.5.3:test
+[INFO] |  |  |  \- com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test
+[INFO] |  |  +- org.springframework:spring-test:jar:7.0.9:test
+[INFO] |  |  \- org.xmlunit:xmlunit-core:jar:2.11.0:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-jdbc-test:jar:4.1.1:test
+[INFO] |  \- org.springframework.boot:spring-boot-data-jpa-test:jar:4.1.1:test
+[INFO] |     \- org.springframework.boot:spring-boot-jpa-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-webmvc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-web-server:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-resttestclient:jar:4.1.1:test
+[INFO] \- org.springframework.boot:spring-boot-starter-webservices-test:jar:4.1.1:test
+[INFO]    \- org.springframework.boot:spring-boot-webservices-test:jar:4.1.1:test
+[INFO]       \- org.springframework.ws:spring-ws-test:jar:5.0.2:test
+[INFO]          \- org.xmlunit:xmlunit-placeholders:jar:2.11.0:test
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.693 s
+[INFO] Finished at: 2026-09-30T11:09:47+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:09:47.848Z [INFO] [MavenBuildTool] Successfully got dependency tree of d:\Spring_Boot\demo
+2026-09-30T02:09:47.849Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:09:47.849Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:09:47.849Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:09:47.849Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:10:01.286Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:10:01.286Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "buildCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "Final `clean test-compile` passed using JDK 25."
+}}).
+2026-09-30T02:10:01.286Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:10:01.286Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:10:01.286Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:10:01.440Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:10:01.440Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "buildCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "Final `clean test-compile` passed using JDK 25."
+}}).
+2026-09-30T02:10:01.440Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:10:01.441Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:10:01.442Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'buildCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:10:01.443Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:10:01.444Z [INFO] Project java version: 25
+2026-09-30T02:10:01.444Z [INFO] Maven project detected.
+2026-09-30T02:10:01.445Z [INFO] Build tool type: mvnw
+2026-09-30T02:10:01.494Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:10:01.494Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:10:01.494Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:10:01.494Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:10:01.494Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:10:01.495Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-89edb42d-7227-4d62-94b0-9f8c94328352.log
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-89edb42d-7227-4d62-94b0-9f8c94328352.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.672 s
+[INFO] Finished at: 2026-09-30T11:10:03+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:10:04.037Z [INFO] [BaseBuildTool] Found 1 modules: .
+2026-09-30T02:10:04.044Z [INFO] [BaseBuildTool] Finish counting Java and class files
+2026-09-30T02:10:04.044Z [INFO] [MavenBuildTool] Cleaning d:\Spring_Boot\demo using Maven
+2026-09-30T02:10:04.046Z [INFO] [Environment] Running command (Java undefined): mvnw clean -q -B -fn
+2026-09-30T02:10:06.466Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:10:06.466Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:10:06.466Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:10:06.466Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:10:27.922Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:10:27.923Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "testCompleted",
+  "status": "failed",
+  "phase": "execute",
+  "message": "JDK 25 test execution reached DemoApplicationTests.contextLoads and failed during Spring context startup because the datasource lacks a configured JDBC URL/driver. This is an application configuration failure, not compilation."
+}}).
+2026-09-30T02:10:27.923Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:10:27.923Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:10:27.923Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:10:28.064Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:10:28.065Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "testCompleted",
+  "status": "failed",
+  "phase": "execute",
+  "message": "JDK 25 test execution reached DemoApplicationTests.contextLoads and failed during Spring context startup because the datasource lacks a configured JDBC URL/driver. This is an application configuration failure, not compilation."
+}}).
+2026-09-30T02:10:28.065Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:10:28.067Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'testCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:10:28.067Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:11:14.854Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:11:14.855Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "buildCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "The final clean test run compiled both production and test sources successfully under JDK 25."
+}}).
+2026-09-30T02:11:14.855Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:11:14.856Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:11:14.856Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:11:15.058Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:11:15.058Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "buildCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "The final clean test run compiled both production and test sources successfully under JDK 25."
+}}).
+2026-09-30T02:11:15.058Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:11:15.058Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:11:15.058Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'buildCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:11:15.059Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:11:15.059Z [INFO] Project java version: 25
+2026-09-30T02:11:15.059Z [INFO] Maven project detected.
+2026-09-30T02:11:15.059Z [INFO] Build tool type: mvnw
+2026-09-30T02:11:15.072Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:11:15.072Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "testCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "All tests passed under JDK 25; the test datasource used embedded H2."
+}}).
+2026-09-30T02:11:15.072Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:11:15.072Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:11:15.072Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:11:15.078Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:11:15.079Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:11:15.079Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:11:15.079Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:11:15.079Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:11:15.081Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-a980dc07-ce15-4ddb-9f3a-ab016b151706.log
+2026-09-30T02:11:15.169Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:11:15.169Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "testCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "All tests passed under JDK 25; the test datasource used embedded H2."
+}}).
+2026-09-30T02:11:15.170Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:11:15.170Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'testCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:11:15.171Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:11:15.194Z [INFO] ---------------------prepare appmod-validate-cves-for-java----------------------
+2026-09-30T02:11:15.200Z [INFO] [Tool.prepareInvocation]({name: appmod-validate-cves-for-java, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "dependencies": [
+    "org.springframework.boot:spring-boot-starter-data-jpa:4.1.1",
+    "org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webmvc:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webservices:4.1.1",
+    "org.springframework.boot:spring-boot-devtools:4.1.1",
+    "com.mysql:mysql-connector-j:9.7.0",
+    "org.projectlombok:lombok:1.18.46",
+    "org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webservices-test:4.1.1",
+    "com.h2database:h2:2.4.240"
+  ]
+}}).
+2026-09-30T02:11:15.200Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:11:15.200Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Validate CVEs"
+}}).
+2026-09-30T02:11:15.201Z [INFO] ----------------------prepared appmod-validate-cves-for-java----------------------
+2026-09-30T02:11:15.294Z [INFO] ----------------------invoke appmod-validate-cves-for-java----------------------
+2026-09-30T02:11:15.294Z [INFO] [Tool.invoke]({name: appmod-validate-cves-for-java, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "dependencies": [
+    "org.springframework.boot:spring-boot-starter-data-jpa:4.1.1",
+    "org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webmvc:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webservices:4.1.1",
+    "org.springframework.boot:spring-boot-devtools:4.1.1",
+    "com.mysql:mysql-connector-j:9.7.0",
+    "org.projectlombok:lombok:1.18.46",
+    "org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1",
+    "org.springframework.boot:spring-boot-starter-webservices-test:4.1.1",
+    "com.h2database:h2:2.4.240"
+  ]
+}}).
+2026-09-30T02:11:15.294Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:11:15.294Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:11:15.294Z [INFO] Getting CVEs for dependencies: org.springframework.boot:spring-boot-starter-data-jpa:4.1.1,org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1,org.springframework.boot:spring-boot-starter-webmvc:4.1.1,org.springframework.boot:spring-boot-starter-webservices:4.1.1,org.springframework.boot:spring-boot-devtools:4.1.1,com.mysql:mysql-connector-j:9.7.0,org.projectlombok:lombok:1.18.46,org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1,org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1,org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1,org.springframework.boot:spring-boot-starter-webservices-test:4.1.1,com.h2database:h2:2.4.240
+2026-09-30T02:11:15.294Z [INFO] getting CVEs for dependencies:
+ - org.springframework.boot:spring-boot-starter-data-jpa:4.1.1
+  - org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1
+  - org.springframework.boot:spring-boot-starter-webmvc:4.1.1
+  - org.springframework.boot:spring-boot-starter-webservices:4.1.1
+  - org.springframework.boot:spring-boot-devtools:4.1.1
+  - com.mysql:mysql-connector-j:9.7.0
+  - org.projectlombok:lombok:1.18.46
+  - org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1
+  - org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1
+  - org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1
+  - org.springframework.boot:spring-boot-starter-webservices-test:4.1.1
+  - com.h2database:h2:2.4.240...
+2026-09-30T02:11:15.295Z [INFO] getting gitHub access token...
+2026-09-30T02:11:15.296Z [INFO] Project java version: 25
+2026-09-30T02:11:15.296Z [INFO] Maven project detected.
+2026-09-30T02:11:15.297Z [INFO] Build tool type: mvnw
+2026-09-30T02:11:15.298Z [INFO] Processing batch 1/1, size: 12
+2026-09-30T02:11:15.299Z [INFO] Proxy configuration: HTTPS_PROXY=(not set), HTTP_PROXY=(not set), NO_PROXY=(not set), NODE_EXTRA_CA_CERTS=(not set), vscode http.proxy=(not set), hasProxy=false
+2026-09-30T02:11:15.299Z [INFO] No proxy detected, using direct connection.
+2026-09-30T02:11:15.299Z [INFO] listing CVEs from GitHub for dependencies [
+  "org.springframework.boot:spring-boot-starter-data-jpa:4.1.1",
+  "org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1",
+  "org.springframework.boot:spring-boot-starter-webmvc:4.1.1",
+  "org.springframework.boot:spring-boot-starter-webservices:4.1.1",
+  "org.springframework.boot:spring-boot-devtools:4.1.1",
+  "com.mysql:mysql-connector-j:9.7.0",
+  "org.projectlombok:lombok:1.18.46",
+  "org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1",
+  "org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1",
+  "org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1",
+  "org.springframework.boot:spring-boot-starter-webservices-test:4.1.1",
+  "com.h2database:h2:2.4.240"
+]
+2026-09-30T02:11:15.299Z [INFO] GitHub Advisory API affects parameter: ["org.springframework.boot:spring-boot-starter-data-jpa@4.1.1","org.springframework.boot:spring-boot-starter-thymeleaf@4.1.1","org.springframework.boot:spring-boot-starter-webmvc@4.1.1","org.springframework.boot:spring-boot-starter-webservices@4.1.1","org.springframework.boot:spring-boot-devtools@4.1.1","com.mysql:mysql-connector-j@9.7.0","org.projectlombok:lombok@1.18.46","org.springframework.boot:spring-boot-starter-data-jpa-test@4.1.1","org.springframework.boot:spring-boot-starter-thymeleaf-test@4.1.1","org.springframework.boot:spring-boot-starter-webmvc-test@4.1.1","org.springframework.boot:spring-boot-starter-webservices-test@4.1.1","com.h2database:h2@2.4.240"]
+2026-09-30T02:11:15.314Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:11:15.314Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:11:15.314Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:11:15.314Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:11:15.314Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:11:15.314Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:11:15.314Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:11:15.315Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:11:15.315Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:11:15.316Z [INFO] [Environment] Running command (Java undefined): mvnw dependency:tree -B
+2026-09-30T02:11:15.323Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-ffe99fb9-927b-4787-bebe-9072b9716bec.log
+2026-09-30T02:11:15.335Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-38d361df-3e23-4581-b19c-2699eedf5c6a.log
+2026-09-30T02:11:15.680Z [INFO] Fetched 0 total advisories across all pages
+2026-09-30T02:11:15.680Z [INFO] Advisory IDs returned: 
+2026-09-30T02:11:15.680Z [INFO] grouping CVEs and finding max patched version by dep...
+2026-09-30T02:11:15.680Z [INFO] done getting 0 CVEs for 12 dependencies
+2026-09-30T02:11:15.680Z [INFO] calculating patched version by dep...
+2026-09-30T02:11:15.680Z [INFO] finished getting CVEs for dependencies.
+2026-09-30T02:11:15.680Z [INFO] Found 0 dependencies with known CVEs
+2026-09-30T02:11:15.681Z [INFO] No known CVEs that need to be fixed are found for dependencies: org.springframework.boot:spring-boot-starter-data-jpa:4.1.1,org.springframework.boot:spring-boot-starter-thymeleaf:4.1.1,org.springframework.boot:spring-boot-starter-webmvc:4.1.1,org.springframework.boot:spring-boot-starter-webservices:4.1.1,org.springframework.boot:spring-boot-devtools:4.1.1,com.mysql:mysql-connector-j:9.7.0,org.projectlombok:lombok:1.18.46,org.springframework.boot:spring-boot-starter-data-jpa-test:4.1.1,org.springframework.boot:spring-boot-starter-thymeleaf-test:4.1.1,org.springframework.boot:spring-boot-starter-webmvc-test:4.1.1,org.springframework.boot:spring-boot-starter-webservices-test:4.1.1,com.h2database:h2:2.4.240
+2026-09-30T02:11:15.681Z [INFO] [Tool.invoke]({result: {
+  "message": "No known CVEs that need to be fixed are found for the given dependencies."
+}}).
+2026-09-30T02:11:15.681Z [INFO] ----------------------invoked appmod-validate-cves-for-java----------------------
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-a980dc07-ce15-4ddb-9f3a-ab016b151706.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.981 s
+[INFO] Finished at: 2026-09-30T11:11:18+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:11:18.293Z [INFO] [BaseBuildTool] Found 1 modules: .
+2026-09-30T02:11:18.301Z [INFO] [BaseBuildTool] Finish counting Java and class files
+2026-09-30T02:11:18.301Z [INFO] [MavenBuildTool] Cleaning d:\Spring_Boot\demo using Maven
+2026-09-30T02:11:18.303Z [INFO] [Environment] Running command (Java undefined): mvnw clean -q -B -fn
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-38d361df-3e23-4581-b19c-2699eedf5c6a.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.918 s
+[INFO] Finished at: 2026-09-30T11:11:18+09:00
+[INFO] ------------------------------------------------------------------------
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-ffe99fb9-927b-4787-bebe-9072b9716bec.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.940 s
+[INFO] Finished at: 2026-09-30T11:11:18+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:11:18.495Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+[INFO] 
+[INFO] --- dependency:3.10.0:tree (default-cli) @ demo ---
+2026-09-30T02:11:18.498Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+[INFO] com.example:demo:jar:0.0.1-SNAPSHOT
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-logging:jar:4.1.1:compile
+[INFO] |  |  |  +- ch.qos.logback:logback-classic:jar:1.5.38:compile
+[INFO] |  |  |  |  \- ch.qos.logback:logback-core:jar:1.5.38:compile
+[INFO] |  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.25.5:compile
+[INFO] |  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.25.5:compile
+[INFO] |  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.18:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:compile
+[INFO] |  |  \- org.yaml:snakeyaml:jar:2.6:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc:jar:4.1.1:compile
+[INFO] |  |  \- com.zaxxer:HikariCP:jar:7.0.2:compile
+[INFO] |  |     \- org.slf4j:slf4j-api:jar:2.0.18:compile
+[INFO] |  +- org.springframework.boot:spring-boot-data-jpa:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-data-commons:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-persistence:jar:4.1.1:compile
+[INFO] |  |  |  \- org.springframework.data:spring-data-commons:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-hibernate:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-jpa:jar:4.1.1:compile
+[INFO] |  |  |  |  \- jakarta.persistence:jakarta.persistence-api:jar:3.2.0:compile
+[INFO] |  |  |  +- org.hibernate.orm:hibernate-core:jar:7.4.5.Final:compile
+[INFO] |  |  |  |  +- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:compile
+[INFO] |  |  |  |  +- org.jboss.logging:jboss-logging:jar:3.6.3.Final:runtime
+[INFO] |  |  |  |  +- org.hibernate.models:hibernate-models:jar:1.1.1:runtime
+[INFO] |  |  |  |  \- jakarta.inject:jakarta.inject-api:jar:2.0.1:runtime
+[INFO] |  |  |  \- org.springframework:spring-orm:jar:7.0.9:compile
+[INFO] |  |  +- org.springframework.data:spring-data-jpa:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework:spring-aop:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-tx:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-beans:jar:7.0.9:compile
+[INFO] |  |  |  \- org.antlr:antlr4-runtime:jar:4.13.2:compile
+[INFO] |  |  \- org.springframework:spring-aspects:jar:7.0.9:compile
+[INFO] |  |     \- org.aspectj:aspectjweaver:jar:1.9.25.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-jdbc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-sql:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-transaction:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-jdbc:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-thymeleaf:jar:4.1.1:compile
+[INFO] |     +- org.thymeleaf:thymeleaf-spring6:jar:3.1.5.RELEASE:compile
+[INFO] |     |  \- org.thymeleaf:thymeleaf:jar:3.1.5.RELEASE:compile
+[INFO] |     |     +- org.attoparser:attoparser:jar:2.0.7.RELEASE:compile
+[INFO] |     |     \- org.unbescape:unbescape:jar:1.1.6.RELEASE:compile
+[INFO] |     \- org.springframework:spring-web:jar:7.0.9:compile
+[INFO] |        \- io.micrometer:micrometer-observation:jar:1.17.1:compile
+[INFO] |           \- io.micrometer:micrometer-commons:jar:1.17.1:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson:jar:4.1.1:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-jackson:jar:4.1.1:compile
+[INFO] |  |     \- tools.jackson.core:jackson-databind:jar:3.1.5:compile
+[INFO] |  |        +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[INFO] |  |        \- tools.jackson.core:jackson-core:jar:3.1.5:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-tomcat:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-tomcat-runtime:jar:4.1.1:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.24:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.24:compile
+[INFO] |  |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.24:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-tomcat:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-http-converter:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-webmvc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-servlet:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-webmvc:jar:7.0.9:compile
+[INFO] |        \- org.springframework:spring-expression:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webservices:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-webservices:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-http-client:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-oxm:jar:7.0.9:compile
+[INFO] |  |  \- org.springframework.ws:spring-ws-core:jar:5.0.2:compile
+[INFO] |  |     +- org.springframework.ws:spring-xml:jar:5.0.2:compile
+[INFO] |  |     \- org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:runtime
+[INFO] |  |        \- org.glassfish.jaxb:jaxb-core:jar:4.0.9:runtime
+[INFO] |  |           +- org.glassfish.jaxb:txw2:jar:4.0.9:runtime
+[INFO] |  |           \- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime
+[INFO] |  +- com.sun.xml.messaging.saaj:saaj-impl:jar:3.0.6:compile
+[INFO] |  |  +- jakarta.xml.soap:jakarta.xml.soap-api:jar:3.0.2:compile
+[INFO] |  |  +- org.jvnet.staxex:stax-ex:jar:2.1.0:compile
+[INFO] |  |  +- jakarta.activation:jakarta.activation-api:jar:2.1.4:compile
+[INFO] |  |  \- org.eclipse.angus:angus-activation:jar:2.0.3:runtime
+[INFO] |  \- jakarta.xml.ws:jakarta.xml.ws-api:jar:4.0.3:compile
+[INFO] |     \- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:compile
+[INFO] +- org.springframework.boot:spring-boot-devtools:jar:4.1.1:runtime (optional)
+[INFO] |  +- org.springframework.boot:spring-boot:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-core:jar:7.0.9:compile
+[INFO] |  |  |  +- commons-logging:commons-logging:jar:1.3.6:compile
+[INFO] |  |  |  \- org.jspecify:jspecify:jar:1.0.1:compile
+[INFO] |  |  \- org.springframework:spring-context:jar:7.0.9:compile
+[INFO] |  \- org.springframework.boot:spring-boot-autoconfigure:jar:4.1.1:compile
+[INFO] +- com.mysql:mysql-connector-j:jar:9.7.0:runtime
+[INFO] +- org.projectlombok:lombok:jar:1.18.46:compile (optional)
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test-autoconfigure:jar:4.1.1:test
+[INFO] |  |  +- com.jayway.jsonpath:json-path:jar:2.10.0:test
+[INFO] |  |  +- net.minidev:json-smart:jar:2.6.0:test
+[INFO] |  |  |  \- net.minidev:accessors-smart:jar:2.6.0:test
+[INFO] |  |  |     \- org.ow2.asm:asm:jar:9.7.1:test
+[INFO] |  |  +- org.assertj:assertj-core:jar:3.27.7:test
+[INFO] |  |  |  \- net.bytebuddy:byte-buddy:jar:1.18.11:runtime
+[INFO] |  |  +- org.awaitility:awaitility:jar:4.3.0:test
+[INFO] |  |  +- org.hamcrest:hamcrest:jar:3.0:test
+[INFO] |  |  +- org.junit.jupiter:junit-jupiter:jar:6.0.3:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-api:jar:6.0.3:test
+[INFO] |  |  |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  |  |  +- org.junit.platform:junit-platform-commons:jar:6.0.3:test
+[INFO] |  |  |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-params:jar:6.0.3:test
+[INFO] |  |  |  \- org.junit.jupiter:junit-jupiter-engine:jar:6.0.3:test
+[INFO] |  |  |     \- org.junit.platform:junit-platform-engine:jar:6.0.3:test
+[INFO] |  |  +- org.mockito:mockito-core:jar:5.23.0:test
+[INFO] |  |  |  +- net.bytebuddy:byte-buddy-agent:jar:1.18.11:test
+[INFO] |  |  |  \- org.objenesis:objenesis:jar:3.3:test
+[INFO] |  |  +- org.mockito:mockito-junit-jupiter:jar:5.23.0:test
+[INFO] |  |  +- org.skyscreamer:jsonassert:jar:1.5.3:test
+[INFO] |  |  |  \- com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test
+[INFO] |  |  +- org.springframework:spring-test:jar:7.0.9:test
+[INFO] |  |  \- org.xmlunit:xmlunit-core:jar:2.11.0:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-jdbc-test:jar:4.1.1:test
+[INFO] |  \- org.springframework.boot:spring-boot-data-jpa-test:jar:4.1.1:test
+[INFO] |     \- org.springframework.boot:spring-boot-jpa-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-webmvc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-web-server:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-resttestclient:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-webservices-test:jar:4.1.1:test
+[INFO] |  \- org.springframework.boot:spring-boot-webservices-test:jar:4.1.1:test
+[INFO] |     \- org.springframework.ws:spring-ws-test:jar:5.0.2:test
+[INFO] |        \- org.xmlunit:xmlunit-placeholders:jar:2.11.0:test
+[INFO] \- com.h2database:h2:jar:2.4.240:test
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.004 s
+[INFO] Finished at: 2026-09-30T11:11:19+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:11:19.494Z [INFO] [MavenBuildTool] Successfully got dependency tree of d:\Spring_Boot\demo
+2026-09-30T02:11:19.494Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:11:19.495Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:11:19.495Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:11:19.495Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:11:20.552Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:11:20.552Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:11:20.553Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:11:20.553Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:14:07.342Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:14:07.342Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeValidationCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 5,
+    "stepTitle": "Final Validation",
+    "commitId": "N/A"
+  },
+  "message": "Java 25 compilation and all tests passed; CVE scan is clear."
+}}).
+2026-09-30T02:14:07.342Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:14:07.342Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:14:07.343Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:14:07.578Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:14:07.578Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeValidationCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 5,
+    "stepTitle": "Final Validation",
+    "commitId": "N/A"
+  },
+  "message": "Java 25 compilation and all tests passed; CVE scan is clear."
+}}).
+2026-09-30T02:14:07.578Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:14:07.579Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'upgradeValidationCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:14:07.580Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:14:08.917Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:14:08.917Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 5,
+    "stepTitle": "Final Validation",
+    "commitId": "N/A"
+  }
+}}).
+2026-09-30T02:14:08.918Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:14:08.918Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:14:08.918Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:14:09.128Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:14:09.129Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "upgradeStepCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "details": {
+    "stepNumber": 5,
+    "stepTitle": "Final Validation",
+    "commitId": "N/A"
+  }
+}}).
+2026-09-30T02:14:09.129Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:14:09.129Z [INFO] Project d:\Spring_Boot\demo is a maven project, try to get java version from pom.xml
+2026-09-30T02:14:09.130Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'upgradeStepCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:14:09.130Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:14:09.132Z [INFO] Project java version: 25
+2026-09-30T02:14:09.132Z [INFO] Maven project detected.
+2026-09-30T02:14:09.132Z [INFO] Build tool type: mvnw
+2026-09-30T02:14:09.198Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+  "version": "25"
+}
+2026-09-30T02:14:09.199Z [INFO] Build tool: {
+  "name": "mvnw",
+  "path": ".",
+  "version": ""
+}
+2026-09-30T02:14:09.199Z [INFO] Project config: {
+  "buildTool": {
+    "path": ".",
+    "name": "mvnw",
+    "version": ""
+  },
+  "jdk": {
+    "path": "C:\\Program Files\\Java\\jdk-25.0.4\\bin",
+    "name": "java",
+    "version": "25"
+  },
+  "name": "demo",
+  "dir": "d:\\Spring_Boot\\demo"
+}
+2026-09-30T02:14:09.199Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:14:09.199Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:14:09.199Z [INFO] [MavenBuildTool] Getting all module coordinates of d:\Spring_Boot\demo
+2026-09-30T02:14:09.199Z [INFO] [MavenBuildTool] Getting effective POMs of d:\Spring_Boot\demo
+2026-09-30T02:14:09.201Z [INFO] [Environment] Running command (Java undefined): mvnw help:effective-pom -Doutput=effective-pom-6869df9e-cfb2-4d8d-90ec-8e1be869d0f7.log
+2026-09-30T02:14:09.215Z [INFO] [Environment] Running command (Java undefined): mvnw dependency:tree -B
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --------------------------< com.example:demo >--------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- help:3.5.2:effective-pom (default-cli) @ demo ---
+2026-09-30T02:14:11.660Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:14:11.660Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "planExecutionCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "Java runtime target is 25; JDK 25 compilation/tests pass and resolved direct dependencies have no known CVEs requiring fixes."
+}}).
+2026-09-30T02:14:11.660Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:14:11.660Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:14:11.661Z [INFO] ----------------------prepared appmod-report-event----------------------
+[INFO] Effective-POM written to: d:\Spring_Boot\demo\effective-pom-6869df9e-cfb2-4d8d-90ec-8e1be869d0f7.log
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.797 s
+[INFO] Finished at: 2026-09-30T11:14:11+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:14:11.821Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:14:11.822Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "planExecutionCompleted",
+  "status": "succeeded",
+  "phase": "execute",
+  "message": "Java runtime target is 25; JDK 25 compilation/tests pass and resolved direct dependencies have no known CVEs requiring fixes."
+}}).
+2026-09-30T02:14:11.822Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:14:11.823Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'planExecutionCompleted' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:14:11.823Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-09-30T02:14:11.872Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+[INFO] 
+[INFO] --- dependency:3.10.0:tree (default-cli) @ demo ---
+2026-09-30T02:14:11.893Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+[INFO] com.example:demo:jar:0.0.1-SNAPSHOT
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-logging:jar:4.1.1:compile
+[INFO] |  |  |  +- ch.qos.logback:logback-classic:jar:1.5.38:compile
+[INFO] |  |  |  |  \- ch.qos.logback:logback-core:jar:1.5.38:compile
+[INFO] |  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.25.5:compile
+[INFO] |  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.25.5:compile
+[INFO] |  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.18:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:compile
+[INFO] |  |  \- org.yaml:snakeyaml:jar:2.6:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc:jar:4.1.1:compile
+[INFO] |  |  \- com.zaxxer:HikariCP:jar:7.0.2:compile
+[INFO] |  |     \- org.slf4j:slf4j-api:jar:2.0.18:compile
+[INFO] |  +- org.springframework.boot:spring-boot-data-jpa:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-data-commons:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-persistence:jar:4.1.1:compile
+[INFO] |  |  |  \- org.springframework.data:spring-data-commons:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-hibernate:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-jpa:jar:4.1.1:compile
+[INFO] |  |  |  |  \- jakarta.persistence:jakarta.persistence-api:jar:3.2.0:compile
+[INFO] |  |  |  +- org.hibernate.orm:hibernate-core:jar:7.4.5.Final:compile
+[INFO] |  |  |  |  +- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:compile
+[INFO] |  |  |  |  +- org.jboss.logging:jboss-logging:jar:3.6.3.Final:runtime
+[INFO] |  |  |  |  +- org.hibernate.models:hibernate-models:jar:1.1.1:runtime
+[INFO] |  |  |  |  \- jakarta.inject:jakarta.inject-api:jar:2.0.1:runtime
+[INFO] |  |  |  \- org.springframework:spring-orm:jar:7.0.9:compile
+[INFO] |  |  +- org.springframework.data:spring-data-jpa:jar:4.1.1:compile
+[INFO] |  |  |  +- org.springframework:spring-aop:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-tx:jar:7.0.9:compile
+[INFO] |  |  |  +- org.springframework:spring-beans:jar:7.0.9:compile
+[INFO] |  |  |  \- org.antlr:antlr4-runtime:jar:4.13.2:compile
+[INFO] |  |  \- org.springframework:spring-aspects:jar:7.0.9:compile
+[INFO] |  |     \- org.aspectj:aspectjweaver:jar:1.9.25.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-jdbc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-sql:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-transaction:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-jdbc:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-thymeleaf:jar:4.1.1:compile
+[INFO] |     +- org.thymeleaf:thymeleaf-spring6:jar:3.1.5.RELEASE:compile
+[INFO] |     |  \- org.thymeleaf:thymeleaf:jar:3.1.5.RELEASE:compile
+[INFO] |     |     +- org.attoparser:attoparser:jar:2.0.7.RELEASE:compile
+[INFO] |     |     \- org.unbescape:unbescape:jar:1.1.6.RELEASE:compile
+[INFO] |     \- org.springframework:spring-web:jar:7.0.9:compile
+[INFO] |        \- io.micrometer:micrometer-observation:jar:1.17.1:compile
+[INFO] |           \- io.micrometer:micrometer-commons:jar:1.17.1:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson:jar:4.1.1:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-jackson:jar:4.1.1:compile
+[INFO] |  |     \- tools.jackson.core:jackson-databind:jar:3.1.5:compile
+[INFO] |  |        +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[INFO] |  |        \- tools.jackson.core:jackson-core:jar:3.1.5:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-tomcat:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-tomcat-runtime:jar:4.1.1:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.24:compile
+[INFO] |  |  |  +- org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.24:compile
+[INFO] |  |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.24:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-tomcat:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-http-converter:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-webmvc:jar:4.1.1:compile
+[INFO] |     +- org.springframework.boot:spring-boot-servlet:jar:4.1.1:compile
+[INFO] |     \- org.springframework:spring-webmvc:jar:7.0.9:compile
+[INFO] |        \- org.springframework:spring-expression:jar:7.0.9:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-webservices:jar:4.1.1:compile
+[INFO] |  +- org.springframework.boot:spring-boot-webservices:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-http-client:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-oxm:jar:7.0.9:compile
+[INFO] |  |  \- org.springframework.ws:spring-ws-core:jar:5.0.2:compile
+[INFO] |  |     +- org.springframework.ws:spring-xml:jar:5.0.2:compile
+[INFO] |  |     \- org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:runtime
+[INFO] |  |        \- org.glassfish.jaxb:jaxb-core:jar:4.0.9:runtime
+[INFO] |  |           +- org.glassfish.jaxb:txw2:jar:4.0.9:runtime
+[INFO] |  |           \- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime
+[INFO] |  +- com.sun.xml.messaging.saaj:saaj-impl:jar:3.0.6:compile
+[INFO] |  |  +- jakarta.xml.soap:jakarta.xml.soap-api:jar:3.0.2:compile
+[INFO] |  |  +- org.jvnet.staxex:stax-ex:jar:2.1.0:compile
+[INFO] |  |  +- jakarta.activation:jakarta.activation-api:jar:2.1.4:compile
+[INFO] |  |  \- org.eclipse.angus:angus-activation:jar:2.0.3:runtime
+[INFO] |  \- jakarta.xml.ws:jakarta.xml.ws-api:jar:4.0.3:compile
+[INFO] |     \- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:compile
+[INFO] +- org.springframework.boot:spring-boot-devtools:jar:4.1.1:runtime (optional)
+[INFO] |  +- org.springframework.boot:spring-boot:jar:4.1.1:compile
+[INFO] |  |  +- org.springframework:spring-core:jar:7.0.9:compile
+[INFO] |  |  |  +- commons-logging:commons-logging:jar:1.3.6:compile
+[INFO] |  |  |  \- org.jspecify:jspecify:jar:1.0.1:compile
+[INFO] |  |  \- org.springframework:spring-context:jar:7.0.9:compile
+[INFO] |  \- org.springframework.boot:spring-boot-autoconfigure:jar:4.1.1:compile
+[INFO] +- com.mysql:mysql-connector-j:jar:9.7.0:runtime
+[INFO] +- org.projectlombok:lombok:jar:1.18.46:compile (optional)
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test:jar:4.1.1:test
+[INFO] |  |  +- org.springframework.boot:spring-boot-test-autoconfigure:jar:4.1.1:test
+[INFO] |  |  +- com.jayway.jsonpath:json-path:jar:2.10.0:test
+[INFO] |  |  +- net.minidev:json-smart:jar:2.6.0:test
+[INFO] |  |  |  \- net.minidev:accessors-smart:jar:2.6.0:test
+[INFO] |  |  |     \- org.ow2.asm:asm:jar:9.7.1:test
+[INFO] |  |  +- org.assertj:assertj-core:jar:3.27.7:test
+[INFO] |  |  |  \- net.bytebuddy:byte-buddy:jar:1.18.11:runtime
+[INFO] |  |  +- org.awaitility:awaitility:jar:4.3.0:test
+[INFO] |  |  +- org.hamcrest:hamcrest:jar:3.0:test
+[INFO] |  |  +- org.junit.jupiter:junit-jupiter:jar:6.0.3:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-api:jar:6.0.3:test
+[INFO] |  |  |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  |  |  +- org.junit.platform:junit-platform-commons:jar:6.0.3:test
+[INFO] |  |  |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter-params:jar:6.0.3:test
+[INFO] |  |  |  \- org.junit.jupiter:junit-jupiter-engine:jar:6.0.3:test
+[INFO] |  |  |     \- org.junit.platform:junit-platform-engine:jar:6.0.3:test
+[INFO] |  |  +- org.mockito:mockito-core:jar:5.23.0:test
+[INFO] |  |  |  +- net.bytebuddy:byte-buddy-agent:jar:1.18.11:test
+[INFO] |  |  |  \- org.objenesis:objenesis:jar:3.3:test
+[INFO] |  |  +- org.mockito:mockito-junit-jupiter:jar:5.23.0:test
+[INFO] |  |  +- org.skyscreamer:jsonassert:jar:1.5.3:test
+[INFO] |  |  |  \- com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test
+[INFO] |  |  +- org.springframework:spring-test:jar:7.0.9:test
+[INFO] |  |  \- org.xmlunit:xmlunit-core:jar:2.11.0:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-jdbc-test:jar:4.1.1:test
+[INFO] |  \- org.springframework.boot:spring-boot-data-jpa-test:jar:4.1.1:test
+[INFO] |     \- org.springframework.boot:spring-boot-jpa-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-thymeleaf-test:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jackson-test:jar:4.1.1:test
+[INFO] |  +- org.springframework.boot:spring-boot-webmvc-test:jar:4.1.1:test
+[INFO] |  |  \- org.springframework.boot:spring-boot-web-server:jar:4.1.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-resttestclient:jar:4.1.1:test
+[INFO] +- org.springframework.boot:spring-boot-starter-webservices-test:jar:4.1.1:test
+[INFO] |  \- org.springframework.boot:spring-boot-webservices-test:jar:4.1.1:test
+[INFO] |     \- org.springframework.ws:spring-ws-test:jar:5.0.2:test
+[INFO] |        \- org.xmlunit:xmlunit-placeholders:jar:2.11.0:test
+[INFO] \- com.h2database:h2:jar:2.4.240:test
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.787 s
+[INFO] Finished at: 2026-09-30T11:14:12+09:00
+[INFO] ------------------------------------------------------------------------
+2026-09-30T02:14:12.797Z [INFO] [MavenBuildTool] Successfully got dependency tree of d:\Spring_Boot\demo
+2026-09-30T02:14:12.798Z [INFO] [MavenBuildTool] Getting Java version of d:\Spring_Boot\demo from pom.xml
+2026-09-30T02:14:12.798Z [INFO] [MavenBuildTool] Searching for pom.xml files in d:\Spring_Boot\demo
+2026-09-30T02:14:12.798Z [INFO] [MavenBuildTool] Found pom.xml files: d:\Spring_Boot\demo\pom.xml
+2026-09-30T02:14:12.798Z [INFO] [MavenBuildTool] Java version found in d:\Spring_Boot\demo\pom.xml: 25
+2026-09-30T02:14:28.711Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-09-30T02:14:28.711Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "summaryGenerated",
+  "status": "succeeded",
+  "phase": "summarize",
+  "message": "Java 25 upgrade and JDK 25 test validation completed; no fixable direct dependency CVEs were found."
+}}).
+2026-09-30T02:14:28.711Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-09-30T02:14:28.711Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-09-30T02:14:28.712Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-09-30T02:14:28.868Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-09-30T02:14:28.868Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: auto, input: {
+  "sessionId": "20260930020622",
+  "projectPath": "d:\\Spring_Boot\\demo",
+  "event": "summaryGenerated",
+  "status": "succeeded",
+  "phase": "summarize",
+  "message": "Java 25 upgrade and JDK 25 test validation completed; no fixable direct dependency CVEs were found."
+}}).
+2026-09-30T02:14:28.869Z [INFO] [Tool.invoke] do invoke.
+2026-09-30T02:14:28.870Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'summaryGenerated' reported!\nSession ID: 20260930020622,\nSession Dir: d:\\Spring_Boot\\demo\\.github\\modernize\\java-upgrade\\20260930020622"
+}}).
+2026-09-30T02:14:28.871Z [INFO] ----------------------invoked appmod-report-event----------------------

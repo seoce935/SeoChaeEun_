@@ -6,4 +6,12 @@ private String username;        // input name="username"
 private String password;        // input name="password"
 private String passwordConfirm; // input name="passwordConfirm"
 private String name;            // input name="name"
+
+    public String getUsername() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    public CharSequence getPassword() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
