@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,17 +11,51 @@
 
         <!-- CSS FILES -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-
-        <link href="css/bootstrap.min.css" rel="stylesheet">
-        <link href="css/bootstrap-icons.css" rel="stylesheet">
-        <link href="css/magnific-popup.css" rel="stylesheet">
-        <link href="css/templatemo-first-portfolio-style.css" rel="stylesheet">
         
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+        <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+
+        <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+        <link th:href="@{/css/bootstrap-icons.css}" rel="stylesheet">
+
+        <link th:href="@{/css/magnific-popup.css}" rel="stylesheet" media="print" onload="this.media='all'">
+        <noscript><link th:href="@{/css/magnific-popup.css}" rel="stylesheet"></noscript>
+
+        <link th:href="@{/css/templatemo-first-portfolio-style.css}" rel="stylesheet">
+
+        <link rel="preload" as="image" fetchpriority="high" th:href="@{/images/portrait-happy-excited-man-holding-laptop-computer.png}">
+
+        <!-- [5주차] 네비게이션 로그인 사용자 표시 스타일 -->
+        <style>
+            .navbar-user { color: var(--white-color); font-size: var(--p-font-size); white-space: nowrap; }
+            .navbar.is-sticky .navbar-user { color: var(--dark-color); }
+            a.navbar-icon:hover { background: var(--secondary-color); color: var(--white-color); }
+            /* [6주차] 권한(ROLE) 배지, 관리자 메뉴 */
+            .role-badge { font-size: 11px; font-weight: var(--font-weight-bold); padding: 2px 8px; border-radius: 20px; color: var(--white-color); vertical-align: middle; }
+            .role-ADMIN   { background: #e05260; }
+            .role-MANAGER { background: #f0a030; }
+            .role-USER    { background: var(--secondary-color); }
+            .navbar .nav-link.nav-link-admin { color: #e05260; }
+            /* [6주차] 메뉴가 늘어나도 한 줄 유지 */
+            .navbar-nav .nav-link, .navbar .custom-btn { white-space: nowrap; }
+            @media (min-width: 992px) {
+                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 12px; margin-right: 12px; }
+            }
+            @media (min-width: 992px) and (max-width: 1199px) {
+                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 7px; margin-right: 7px; font-size: 15px; }
+                .navbar i.navbar-icon { display: none; }
+            }
+        </style>
+
 <!--
+
 TemplateMo 578 First Portfolio
+
 https://templatemo.com/tm-578-first-portfolio
+
 -->
     </head>
     
@@ -40,43 +74,83 @@ https://templatemo.com/tm-578-first-portfolio
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <a href="index.html" class="navbar-brand mx-auto mx-lg-0">First</a>
+                <a th:href="@{/}" class="navbar-brand mx-auto mx-lg-0">First</a>
 
+                <!-- [5주차] 모바일 화면 : 로그인 / 로그아웃 버튼 -->
                 <div class="d-flex align-items-center d-lg-none">
-                    <i class="navbar-icon bi-telephone-plus me-3"></i>
-                    <a class="custom-btn btn" href="#section_5">
-                        120-240-9600
+                    <a sec:authorize="isAnonymous()" class="custom-btn btn" th:href="@{/login}">
+                        <i class="bi-box-arrow-in-right me-1"></i>로그인
                     </a>
+                    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
+                        <button type="submit" class="custom-btn btn">
+                            <i class="bi-box-arrow-right me-1"></i>로그아웃
+                        </button>
+                    </form>
                 </div>
 
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-lg-5">
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_1">Home</a>
+                            <a class="nav-link click-scroll" href="#section_1">홈페이지</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_2">About</a>
+                            <a class="nav-link click-scroll" href="#section_2">소개</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_3">Services</a>
+                            <a class="nav-link click-scroll" href="#section_3">기술</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_4">Projects</a>
+                            <a class="nav-link click-scroll" href="#section_4">프로젝트</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_5">Contact</a>
+                            <a class="nav-link click-scroll" href="#section_5">연락처</a>
+                        </li>
+
+                        <!-- [5주차] 회원 전용 페이지 : 로그인하지 않으면 로그인 화면으로 이동 -->
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/testdb}">회원목록</a>
+                        </li>
+
+                        <!-- [6주차] 로그인한 사람만 보이는 메뉴 : 내 정보 -->
+                        <li class="nav-item" sec:authorize="isAuthenticated()">
+                            <a class="nav-link" th:href="@{/mypage}">내 정보</a>
+                        </li>
+
+                        <!-- [6주차] 관리자(ROLE_ADMIN)만 보이는 메뉴 : 메뉴를 숨겨도 주소(URL) 직접 입력은 막지 못한다! -->
+                        <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                            <a class="nav-link nav-link-admin" th:href="@{/admin/members}"><i class="bi-shield-lock me-1"></i>관리자</a>
                         </li>
                     </ul>
 
+                    <!-- [5주차] PC 화면 : 로그인 상태에 따라 버튼 전환 (sec:authorize) -->
                     <div class="d-lg-flex align-items-center d-none ms-auto">
-                        <i class="navbar-icon bi-telephone-plus me-3"></i>
-                        <a class="custom-btn btn" href="#section_5">
-                            120-240-9600
-                        </a>
+                        <!-- 로그인 전 : 로그인 / 회원가입 -->
+                        <th:block sec:authorize="isAnonymous()">
+                            <a class="navbar-icon bi-person-plus me-3 text-center" th:href="@{/signup}" title="회원가입"></a>
+                            <a class="custom-btn btn" th:href="@{/login}">
+                                <i class="bi-box-arrow-in-right me-1"></i>로그인
+                            </a>
+                        </th:block>
+
+                        <!-- 로그인 후 : 사용자 아이디 + 로그아웃 (CSRF 때문에 POST 폼으로 전송) -->
+                        <th:block sec:authorize="isAuthenticated()">
+                            <i class="navbar-icon bi-person-circle me-2 text-center"></i>
+                            <span class="navbar-user me-3"><strong sec:authentication="name">user</strong>님
+                                <!-- [6주차] 내 권한 배지 : hasRole('권한') 이 true 인 것만 표시 -->
+                                <span sec:authorize="hasRole('ADMIN')" class="role-badge role-ADMIN">ADMIN</span>
+                                <span sec:authorize="hasRole('MANAGER')" class="role-badge role-MANAGER">MANAGER</span>
+                                <span sec:authorize="hasRole('USER')" class="role-badge role-USER">USER</span>
+                            </span>
+                            <form th:action="@{/logout}" method="post" class="m-0">
+                                <button type="submit" class="custom-btn btn">
+                                    <i class="bi-box-arrow-right me-1"></i>로그아웃
+                                </button>
+                            </form>
+                        </th:block>
                     </div>
                 </div>
 
@@ -92,19 +166,19 @@ https://templatemo.com/tm-578-first-portfolio
                         <div class="col-lg-7 col-12">
                             <div class="hero-text">
                                 <div class="hero-title-wrap d-flex align-items-center mb-4">
-                                    <img src="images/happy-bearded-young-man.jpg" class="avatar-image avatar-image-large img-fluid" alt="">
+                                    <img th:src="@{/images/profile.jpg}" class="avatar-image avatar-image-large img-fluid" alt="">
 
-                                    <h1 class="hero-title ms-3 mb-0">Hello friend!</h1>
+                                    <h1 class="hero-title ms-3 mb-0">안녕하세요, 여러분!</h1>
                                 </div>
 
-                                <h2 class="mb-4">I’m available for freelance work.</h2>
+                                <h2 class="mb-4">저는 웹 풀스택 개발자입니다.</h2>
                                 <p class="mb-4"><a class="custom-btn btn custom-link" href="#section_2">Let's begin</a></p>
                             </div>
                         </div>
 
                         <div class="col-lg-5 col-12 position-relative">
                             <div class="hero-image-wrap"></div>
-                            <img src="images/portrait-happy-excited-man-holding-laptop-computer.png" class="hero-image img-fluid" alt="">
+                            <img th:src="@{/images/portrait-happy-excited-man-holding-laptop-computer.png}" fetchpriority="high" class="hero-image img-fluid" alt="">
                         </div>
 
                     </div>
@@ -119,7 +193,7 @@ https://templatemo.com/tm-578-first-portfolio
                     <div class="row">
 
                         <div class="col-lg-6 col-12">
-                            <img src="images/couple-working-from-home-together-sofa.jpg" class="about-image img-fluid" alt="">
+                            <img th:src="@{/images/couple-working-from-home-together-sofa.jpg}" class="about-image img-fluid" alt="">
                         </div>
 
                         <div class="col-lg-6 col-12 mt-5 mt-lg-0">
@@ -128,7 +202,7 @@ https://templatemo.com/tm-578-first-portfolio
                                 <div class="section-title-wrap d-flex justify-content-end align-items-center mb-4">
                                     <h2 class="text-white me-4 mb-0">My Story</h2>
 
-                                    <img src="images/happy-bearded-young-man.jpg" class="avatar-image img-fluid" alt="">
+                                    <img th:src="@{/images/profile.jpg}" class="avatar-image img-fluid" alt="">
                                 </div>
 
                                 <h3 class="pt-2 mb-3">a little bit about Joshua</h3>
@@ -166,7 +240,7 @@ https://templatemo.com/tm-578-first-portfolio
 
                                     <p>
                                         <span class="profile-small-title">Phone</span> 
-                                        <span><a href="tel: 305-240-9671">120-240-9600</a></span>
+                                         <span><a href="tel: 305-240-9671">120-240-9600</a></span>
                                     </p>
 
                                     <p>
@@ -221,23 +295,23 @@ https://templatemo.com/tm-578-first-portfolio
                         </div>
 
                         <div class="col-lg-2 col-4 ms-auto clients-item-height">
-                            <img src="images/clients/cachet.svg" class="clients-image img-fluid" alt="">
+                            <img th:src="@{/images/clients/cachet.svg}" class="clients-image img-fluid" alt="">
                         </div>
 
                         <div class="col-lg-2 col-4 clients-item-height">
-                            <img src="images/clients/guitar-center.svg" class="clients-image img-fluid" alt="">
+                            <img th:src="@{/images/clients/guitar-center.svg}" class="clients-image img-fluid" alt="">
                         </div>
 
                         <div class="col-lg-2 col-4 clients-item-height">
-                            <img src="images/clients/tokico.svg" class="clients-image img-fluid" alt="">
+                            <img th:src="@{/images/clients/tokico.svg}" class="clients-image img-fluid" alt="">
                         </div>
 
                         <div class="col-lg-2 col-4 clients-item-height">
-                            <img src="images/clients/shopify.svg" class="clients-image img-fluid" alt="">
+                            <img th:src="@{/images/clients/shopify.svg}" class="clients-image img-fluid" alt="">
                         </div>
 
                         <div class="col-lg-2 col-4 me-auto clients-item-height">
-                            <img src="images/clients/profil-rejser.svg" class="clients-image img-fluid" alt="">
+                            <img th:src="@{/images/clients/profil-rejser.svg}" class="clients-image img-fluid" alt="">
                         </div>
 
                     </div>
@@ -251,16 +325,16 @@ https://templatemo.com/tm-578-first-portfolio
 
                         <div class="col-lg-10 col-12 mx-auto">
                             <div class="section-title-wrap d-flex justify-content-center align-items-center mb-5">
-                                <img src="images/handshake-man-woman-after-signing-business-contract-closeup.jpg" class="avatar-image img-fluid" alt="">
+                                <img th:src="@{/images/handshake-man-woman-after-signing-business-contract-closeup.jpg}" class="avatar-image img-fluid" alt="">
 
-                                <h2 class="text-white ms-4 mb-0">Services</h2>
+                                <h2 class="text-white ms-4 mb-0">기술/경험</h2>
                             </div>
 
                             <div class="row pt-lg-5">
                                 <div class="col-lg-6 col-12">
                                     <div class="services-thumb">
                                         <div class="d-flex flex-wrap align-items-center border-bottom mb-4 pb-3">
-                                            <h3 class="mb-0">Websites</h3>
+                                            <h3 class="mb-0">(웹)Websites</h3>
 
                                             <div class="services-price-wrap ms-auto">
                                                 <p class="services-price-text mb-0">$2,400</p>
@@ -270,7 +344,7 @@ https://templatemo.com/tm-578-first-portfolio
 
                                         <p>You may want to explore Too CSS for great collection of free HTML CSS templates.</p>
 
-                                        <a href="#" class="custom-btn custom-border-btn btn mt-3">Discover More</a>
+                                        <a href="/detailed_web.html" target="_blank" rel="noopener noreferrer" class="custom-btn custom-border-btn btn mt-3">Discover More</a>
 
                                         <div class="services-icon-wrap d-flex justify-content-center align-items-center">
                                             <i class="services-icon bi-globe"></i>
@@ -281,7 +355,7 @@ https://templatemo.com/tm-578-first-portfolio
                                 <div class="col-lg-6 col-12">
                                     <div class="services-thumb services-thumb-up">
                                         <div class="d-flex flex-wrap align-items-center border-bottom mb-4 pb-3">
-                                            <h3 class="mb-0">Branding</h3>
+                                            <h3 class="mb-0">(AI)인공지능</h3>
 
                                             <div class="services-price-wrap ms-auto">
                                                 <p class="services-price-text mb-0">$1,200</p>
@@ -294,7 +368,7 @@ https://templatemo.com/tm-578-first-portfolio
                                         <a href="#" class="custom-btn custom-border-btn btn mt-3">Discover More</a>
 
                                         <div class="services-icon-wrap d-flex justify-content-center align-items-center">
-                                            <i class="services-icon bi-lightbulb"></i>
+                                            <i class="services-icon bi-anthropic"></i>
                                         </div>
                                     </div>
                                 </div>
@@ -302,7 +376,7 @@ https://templatemo.com/tm-578-first-portfolio
                                 <div class="col-lg-6 col-12">
                                     <div class="services-thumb">
                                         <div class="d-flex flex-wrap align-items-center border-bottom mb-4 pb-3">
-                                            <h3 class="mb-0">Ecommerce</h3>
+                                            <h3 class="mb-0">(보안)Security</h3>
 
                                             <div class="services-price-wrap ms-auto">
                                                 <p class="services-price-text mb-0">$3,600</p>
@@ -323,7 +397,7 @@ https://templatemo.com/tm-578-first-portfolio
                                 <div class="col-lg-6 col-12">
                                     <div class="services-thumb services-thumb-up">
                                         <div class="d-flex flex-wrap align-items-center border-bottom mb-4 pb-3">
-                                            <h3 class="mb-0">SEO</h3>
+                                            <h3 class="mb-0">(게임)GAME</h3>
 
                                             <div class="services-price-wrap ms-auto">
                                                 <p class="services-price-text mb-0">$1,450</p>
@@ -353,7 +427,7 @@ https://templatemo.com/tm-578-first-portfolio
 
                         <div class="col-lg-8 col-md-8 col-12 ms-auto">
                             <div class="section-title-wrap d-flex justify-content-center align-items-center mb-4">
-                                <img src="images/white-desk-work-study-aesthetics.jpg" class="avatar-image img-fluid" alt="">
+                                <img th:src="@{/images/white-desk-work-study-aesthetics.jpg}" class="avatar-image img-fluid" alt="">
 
                                 <h2 class="text-white ms-4 mb-0">Projects</h2>
                             </div>
@@ -369,8 +443,8 @@ https://templatemo.com/tm-578-first-portfolio
                                     <h3 class="projects-title">Zoik agency</h3>
                                 </div>
 
-                                <a href="images/projects/nikhil-KO4io-eCAXA-unsplash.jpg" class="popup-image">
-                                    <img src="images/projects/nikhil-KO4io-eCAXA-unsplash.jpg" class="projects-image img-fluid" alt="">
+                                <a th:href="@{/images/projects/nikhil-KO4io-eCAXA-unsplash.jpg}" class="popup-image">
+                                    <img th:src="@{/images/projects/nikhil-KO4io-eCAXA-unsplash.jpg}" class="projects-image img-fluid" alt="">
                                 </a>
                             </div>
                         </div>
@@ -383,8 +457,8 @@ https://templatemo.com/tm-578-first-portfolio
                                     <h3 class="projects-title">The Watch</h3>
                                 </div>
 
-                                <a href="images/projects/the-5th-IQYR7N67dhM-unsplash.jpg" class="popup-image">
-                                    <img src="images/projects/the-5th-IQYR7N67dhM-unsplash.jpg" class="projects-image img-fluid" alt="">
+                                <a th:href="@{/images/projects/the-5th-IQYR7N67dhM-unsplash.jpg}" class="popup-image">
+                                    <img th:src="@{/images/projects/the-5th-IQYR7N67dhM-unsplash.jpg}" class="projects-image img-fluid" alt="">
                                 </a>
                             </div>
                         </div>
@@ -397,8 +471,8 @@ https://templatemo.com/tm-578-first-portfolio
                                     <h3 class="projects-title">Polo</h3>
                                 </div>
 
-                                <a href="images/projects/true-agency-9Bjog5FZ-oc-unsplash.jpg" class="popup-image">
-                                    <img src="images/projects/true-agency-9Bjog5FZ-oc-unsplash.jpg" class="projects-image img-fluid" alt="">
+                                <a th:href="@{/images/projects/true-agency-9Bjog5FZ-oc-unsplash.jpg}" class="popup-image">
+                                    <img th:src="@{/images/projects/true-agency-9Bjog5FZ-oc-unsplash.jpg}" class="projects-image img-fluid" alt="">
                                 </a>
                             </div>
                         </div>
@@ -408,143 +482,157 @@ https://templatemo.com/tm-578-first-portfolio
             </section>
 
             <section class="contact section-padding" id="section_5">
-                <div class="container">
-                    <div class="row">
+                    <div class="container">
+                        <div class="row">
 
-                        <div class="col-lg-6 col-md-8 col-12">
-                            <div class="section-title-wrap d-flex justify-content-center align-items-center mb-5">
-                                <img src="images/aerial-view-man-using-computer-laptop-wooden-table.jpg" class="avatar-image img-fluid" alt="">
+                            <div class="col-lg-6 col-md-8 col-12">
+                                <div class="section-title-wrap d-flex justify-content-center align-items-center mb-5">
+                                    <img th:src="@{/images/aerial-view-man-using-computer-laptop-wooden-table.jpg}" class="avatar-image img-fluid" alt="">
 
-                                <h2 class="text-white ms-4 mb-0">Say Hi</h2>
-                            </div>
-                        </div>
-
-                        <div class="clearfix"></div>
-
-                        <div class="col-lg-3 col-md-6 col-12 pe-lg-0">
-                            <div class="contact-info contact-info-border-start d-flex flex-column">
-                                <strong class="site-footer-title d-block mb-3">Services</strong>
-
-                                <ul class="footer-menu">
-                                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">Websites</a></li>
-                                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">Branding</a></li>
-                                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">Ecommerce</a></li>
-                                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">SEO</a></li>
-                                </ul>
-
-                                <strong class="site-footer-title d-block mt-4 mb-3">Stay connected</strong>
-
-                                <ul class="social-icon">
-                                    <li class="social-icon-item"><a href="https://twitter.com/minthu" class="social-icon-link bi-twitter"></a></li>
-                                    <li class="social-icon-item"><a href="#" class="social-icon-link bi-instagram"></a></li>
-                                    <li class="social-icon-item"><a href="#" class="social-icon-link bi-pinterest"></a></li>
-                                    <li class="social-icon-item"><a href="https://www.youtube.com/templatemo" class="social-icon-link bi-youtube"></a></li>
-                                </ul>
-
-                                <strong class="site-footer-title d-block mt-4 mb-3">Start a project</strong>
-
-                                <p class="mb-0">I’m available for freelance projects</p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3 col-md-6 col-12 ps-lg-0">
-                            <div class="contact-info d-flex flex-column">
-                                <strong class="site-footer-title d-block mb-3">About</strong>
-
-                                <p class="mb-2">
-                                    Joshua is a professional web developer. Feel free to get in touch with me.
-                                </p>
-
-                                <strong class="site-footer-title d-block mt-4 mb-3">Email</strong>
-
-                                <p>
-                                    <a href="mailto:hello@josh.design">
-                                        hello@josh.design
-                                    </a>
-                                </p>
-
-                                <strong class="site-footer-title d-block mt-4 mb-3">Call</strong>
-
-                                <p class="mb-0">
-                                    <a href="tel:120-240-9600">
-                                        120-240-9600
-                                    </a>
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6 col-12 mt-5 mt-lg-0">
-                            <form action="#" method="get" class="custom-form contact-form" role="form">
-                                <div class="row">
-                                    <div class="col-lg-6 col-md-6 col-12">
-                                        <div class="form-floating">
-                                            <input type="text" name="name" id="name" class="form-control" placeholder="Name" required="">
-                                            <label for="name">Name</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-6 col-md-6 col-12"> 
-                                        <div class="form-floating">
-                                            <input type="email" name="email" id="email" pattern="[^ @]*@[^ @]*" class="form-control" placeholder="Email address" required="">
-                                            <label for="email">Email address</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-md-6 col-6">
-                                        <div class="form-check form-check-inline">
-                                            <input name="website" type="checkbox" class="form-check-input" id="inlineCheckbox1" value="1">
-                                            <label class="form-check-label" for="inlineCheckbox1">
-                                                <i class="bi-globe form-check-icon"></i>
-                                                <span class="form-check-label-text">Websites</span>
-                                            </label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-md-6 col-6">
-                                        <div class="form-check form-check-inline">
-                                            <input name="branding" type="checkbox" class="form-check-input" id="inlineCheckbox2" value="1">
-                                            <label class="form-check-label" for="inlineCheckbox2">
-                                                <i class="bi-lightbulb form-check-icon"></i>
-                                                <span class="form-check-label-text">Branding</span>
-                                            </label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-md-6 col-6">
-                                        <div class="form-check form-check-inline">
-                                            <input name="ecommerce" type="checkbox" class="form-check-input" id="inlineCheckbox3" value="1">
-                                            <label class="form-check-label" for="inlineCheckbox3">
-                                                <i class="bi-phone form-check-icon"></i>
-                                                <span class="form-check-label-text">Ecommerce</span>
-                                            </label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-md-6 col-6">
-                                        <div class="form-check form-check-inline me-0">
-                                            <input name="seo" type="checkbox" class="form-check-input" id="inlineCheckbox4" value="1">
-                                            <label class="form-check-label" for="inlineCheckbox4">
-                                                <i class="bi-google form-check-icon"></i>
-                                                <span class="form-check-label-text">SEO</span>
-                                            </label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-12 col-12">
-                                        <div class="form-floating">
-                                            <textarea class="form-control" id="message" name="message" placeholder="Tell me about the project"></textarea>
-                                            <label for="message">Tell me about the project</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-12 ms-auto">
-                                        <button type="submit" class="form-control">Send</button>
-                                    </div>
-
+                                    <h2 class="text-white ms-4 mb-0">Say Hi</h2>
                                 </div>
-                            </form>
-                        </div>
+                            </div>
 
+                            <div class="clearfix"></div>
+
+                            <div class="col-lg-3 col-md-6 col-12 pe-lg-0">
+                                <div class="contact-info contact-info-border-start d-flex flex-column">
+                                    <strong class="site-footer-title d-block mb-3">Services</strong>
+
+                                    <ul class="footer-menu">
+                                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">Websites</a></li>
+
+                                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">Branding</a></li>
+
+                                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">Ecommerce</a></li>
+
+                                        <li class="footer-menu-item"><a href="#" class="footer-menu-link">SEO</a></li>
+                                    </ul>
+
+                                    <strong class="site-footer-title d-block mt-4 mb-3">Stay connected</strong>
+
+                                    <ul class="social-icon">
+                                        <li class="social-icon-item"><a href="https://twitter.com/minthu" class="social-icon-link bi-twitter"></a></li>
+
+                                        <li class="social-icon-item"><a href="#" class="social-icon-link bi-instagram"></a></li>
+
+                                        <li class="social-icon-item"><a href="#" class="social-icon-link bi-pinterest"></a></li>
+
+                                        <li class="social-icon-item"><a href="https://www.youtube.com/templatemo" class="social-icon-link bi-youtube"></a></li>
+                                    </ul>
+
+                                    <strong class="site-footer-title d-block mt-4 mb-3">Start a project</strong>
+
+                                    <p class="mb-0">I’m available for freelance projects</p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6 col-12 ps-lg-0">
+                                <div class="contact-info d-flex flex-column">
+                                    <strong class="site-footer-title d-block mb-3">About</strong>
+
+                                    <p class="mb-2">
+                                        Joshua is a professional web developer. Feel free to get in touch with me.
+                              </p>
+
+                                    <strong class="site-footer-title d-block mt-4 mb-3">Email</strong>
+
+                                    <p>
+                                        <a href="mailto:hello@josh.design">
+                                            hello@josh.design
+                                        </a>
+                                    </p>
+
+                                    <strong class="site-footer-title d-block mt-4 mb-3">Call</strong>
+
+                                    <p class="mb-0">
+                                        <a href="tel: 120-240-9600">
+                                            120-240-9600
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-12 mt-5 mt-lg-0">
+                                <form action="#" method="get" class="custom-form contact-form" role="form">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-12">
+                                            <div class="form-floating">
+                                                <input type="text" name="name" id="name" class="form-control" placeholder="Name" required="">
+                                                
+                                                <label for="name">Name</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-6 col-md-6 col-12"> 
+                                            <div class="form-floating">
+                                                <input type="email" name="email" id="email" pattern="[^ @]*@[^ @]*" class="form-control" placeholder="Email address" required="">
+                                                
+                                                <label for="email">Email address</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6 col-6">
+                                            <div class="form-check form-check-inline">
+                                                <input name="website" type="checkbox" class="form-check-input" id="inlineCheckbox1" value="1">
+
+                                                <label class="form-check-label" for="inlineCheckbox1">
+                                                    <i class="bi-globe form-check-icon"></i>
+                                                    <span class="form-check-label-text">Websites</span>
+                                                </label>
+                                          </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6 col-6">
+                                            <div class="form-check form-check-inline">
+                                                <input name="branding" type="checkbox" class="form-check-input" id="inlineCheckbox2" value="1">
+
+                                                <label class="form-check-label" for="inlineCheckbox2">
+                                                    <i class="bi bi-anthropic form-check-icon"></i>
+                                                    <span class="form-check-label-text">Branding</span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6 col-6">
+                                            <div class="form-check form-check-inline">
+                                                <input name="ecommerce" type="checkbox" class="form-check-input" id="inlineCheckbox3" value="1">
+
+                                                <label class="form-check-label" for="inlineCheckbox3">
+                                                    <i class="bi-phone form-check-icon"></i>
+                                                    <span class="form-check-label-text">Ecommerce</span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6 col-6">
+                                            <div class="form-check form-check-inline me-0">
+                                                <input name="seo" type="checkbox" class="form-check-input" id="inlineCheckbox4" value="1">
+
+                                                <label class="form-check-label" for="inlineCheckbox4">
+                                                    <i class="bi-google form-check-icon"></i>
+                                                    <span class="form-check-label-text">SEO</span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-12 col-12">
+                                            <div class="form-floating">
+                                                <textarea class="form-control" id="message" name="message" placeholder="Tell me about the project"></textarea>
+                                                
+                                                <label for="message">Tell me about the project</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-12 ms-auto">
+                                            <button type="submit" class="form-control">Send</button>
+                                        </div>
+
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
             </section>
@@ -570,13 +658,56 @@ https://templatemo.com/tm-578-first-portfolio
         </footer>
 
         <!-- JAVASCRIPT FILES -->
-        <script src="js/jquery.min.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script src="js/jquery.sticky.js"></script>
-        <script src="js/click-scroll.js"></script>
-        <script src="js/jquery.magnific-popup.min.js"></script>
-        <script src="js/magnific-popup-options.js"></script>
-        <script src="js/custom.js"></script>
+        <script th:src="@{/js/jquery.min.js}"></script>
+        <script th:src="@{/js/bootstrap.min.js}"></script>
+        <script th:src="@{/js/click-scroll.js}"></script>
+        <script th:src="@{/js/jquery.magnific-popup.min.js}"></script>
+        <script th:src="@{/js/magnific-popup-options.js}"></script>
+        <script th:src="@{/js/custom.js}"></script>
 
     </body>
 </html>
+
+<!--
+  [6주차 제공] 내 포트폴리오 index.html 에 권한(ROLE)별 메뉴 추가하기
+  (5주차 네비게이션을 반영한 index.html 을 직접 꾸민 학생은 전체 덮어쓰기 대신 아래 ①~③ 만 수정하세요.)
+  ※ 5주차 교체부분(sec 네임스페이스, 로그인/로그아웃 버튼)이 먼저 반영되어 있어야 합니다.
+-->
+
+<!-- ① <head> 안 [5주차] <style> 의 마지막 줄 a.navbar-icon:hover { ... } 바로 아래에 추가 -->
+            /* [6주차] 권한(ROLE) 배지, 관리자 메뉴 */
+            .role-badge { font-size: 11px; font-weight: var(--font-weight-bold); padding: 2px 8px; border-radius: 20px; color: var(--white-color); vertical-align: middle; }
+            .role-ADMIN   { background: #e05260; }
+            .role-MANAGER { background: #f0a030; }
+            .role-USER    { background: var(--secondary-color); }
+            .navbar .nav-link.nav-link-admin { color: #e05260; }
+            /* [6주차] 메뉴가 늘어나도 한 줄 유지 */
+            .navbar-nav .nav-link, .navbar .custom-btn { white-space: nowrap; }
+            @media (min-width: 992px) {
+                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 12px; margin-right: 12px; }
+            }
+            @media (min-width: 992px) and (max-width: 1199px) {
+                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 7px; margin-right: 7px; font-size: 15px; }
+                .navbar i.navbar-icon { display: none; }
+            }
+
+
+<!-- ② 메뉴의 [5주차] 회원목록 <li> 바로 아래(</ul> 위)에 추가 -->
+                        <!-- [6주차] 로그인한 사람만 보이는 메뉴 : 내 정보 -->
+                        <li class="nav-item" sec:authorize="isAuthenticated()">
+                            <a class="nav-link" th:href="@{/mypage}">내 정보</a>
+                        </li>
+
+                        <!-- [6주차] 관리자(ROLE_ADMIN)만 보이는 메뉴 : 메뉴를 숨겨도 주소(URL) 직접 입력은 막지 못한다! -->
+                        <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                            <a class="nav-link nav-link-admin" th:href="@{/admin/members}"><i class="bi-shield-lock me-1"></i>관리자</a>
+                        </li>
+
+
+<!-- ③ PC 화면 로그인 후 영역의 <span class="navbar-user me-3">...님</span> 한 줄을 아래로 교체 -->
+                            <span class="navbar-user me-3"><strong sec:authentication="name">user</strong>님
+                                <!-- [6주차] 내 권한 배지 : hasRole('권한') 이 true 인 것만 표시 -->
+                                <span sec:authorize="hasRole('ADMIN')" class="role-badge role-ADMIN">ADMIN</span>
+                                <span sec:authorize="hasRole('MANAGER')" class="role-badge role-MANAGER">MANAGER</span>
+                                <span sec:authorize="hasRole('USER')" class="role-badge role-USER">USER</span>
+                            </span>
