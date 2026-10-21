@@ -1,5 +1,6 @@
 package com.example.demo.model.service;
 
+import java.lang.reflect.Field;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,12 +67,13 @@ public class MemberService implements UserDetailsService {
 
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
-    public void changeRole(Long id, String role) {
+    public Member changeRole(Long id, String role) {
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "회원이 존재하지 않습니다: " + id));
 
         member.setRole(role);
+        return memberRepository.save(member);
     }
 
     @Transactional
