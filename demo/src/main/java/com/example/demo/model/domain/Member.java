@@ -16,8 +16,4 @@ private String password;
 private String name;
 @Column(nullable = false, length = 20) // 권한: USER (6주차ADMIN)
 private String role;
-
-    public String getUsername() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
 }
