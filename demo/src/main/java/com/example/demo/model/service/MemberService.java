@@ -1,6 +1,5 @@
 package com.example.demo.model.service;
 
-import java.lang.reflect.Field;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +15,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.dto.MemberForm;
+import com.example.demo.model.repository.CommentRepository;
 import com.example.demo.model.repository.MemberRepository;
+import com.example.demo.model.repository.PostRepository;
 
 @Service
 public class MemberService implements UserDetailsService {
@@ -26,6 +27,12 @@ public class MemberService implements UserDetailsService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private PostRepository postRepository;
+
+    @Autowired
+    private CommentRepository commentRepository;
 
     public Member signup(MemberForm form) {
         if (memberRepository.existsByUsername(form.getUsername())) {
@@ -79,11 +86,18 @@ public class MemberService implements UserDetailsService {
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
     public void deleteMember(Long id) {
-        if (!memberRepository.existsById(id)) {
+        Member member = memberRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "회원이 존재하지 않습니다."));
+
+        checkNotMe(member);
+
+        if (postRepository.existsByAuthor(member)
+                || commentRepository.existsByAuthor(member)) {
             throw new IllegalArgumentException(
-                    "회원이 존재하지 않습니다: " + id);
+                    "작성한 글이나 댓글이 있는 회원은 삭제할 수 없습니다.");
         }
 
-        memberRepository.deleteById(id);
+        memberRepository.delete(member);
     }
 }
