@@ -1,6 +1,7 @@
 package com.example.demo.model.service;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -66,6 +67,12 @@ public class PostService {
         // 검색 결과도 10개씩
     }
 
+    // [11주차] 단계 3 : 바구니에 담긴 글들 (번호 목록으로 한 번에)
+    public List<Post> findAllById(Collection<Long> ids) {
+        return postRepository.findAllById(ids);
+        // SELECT ... WHERE id IN (?, ?, ?)
+    }
+
     public Post findById(Long id) {
         if (id == null) {
             throw new ResponseStatusException(
@@ -104,6 +111,7 @@ public class PostService {
         post.setContent(form.getContent().trim());
         post.setAuthor(author);
         post.setCreatedAt(LocalDateTime.now());
+        post.setCapacity(form.getCapacity()); // [11주차] 단계 1 : 정원 (비우면 null = 일반 글)
 
         return postRepository.save(post);
     }
@@ -162,6 +170,14 @@ public class PostService {
     private void validate(PostForm form) {
         if (form == null) {
             throw new IllegalArgumentException("입력 내용을 확인하세요.");
+        }
+
+        // [11주차] 단계 1 : 모집 인원은 1~100명
+        if (form.getCapacity() != null
+                && (form.getCapacity() < 1 || form.getCapacity() > 100)) {
+            throw new IllegalArgumentException(
+                    "모집 인원은 1~100명으로 입력하세요."
+            );
         }
 
         String title = form.getTitle();

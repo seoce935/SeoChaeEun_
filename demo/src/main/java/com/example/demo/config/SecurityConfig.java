@@ -2,9 +2,9 @@ package com.example.demo.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -19,24 +19,40 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/hello", "/detailed_web.html",
-                    "/login", "/signup", "/error").permitAll()
-                .requestMatchers("/css/**", "/js/**", "/images/**", "/fonts/**").permitAll()
+                .requestMatchers(
+                    "/",
+                    "/hello",
+                    "/detailed_web.html",
+                    "/login",
+                    "/signup",
+                    "/error"
+                ).permitAll()
+                .requestMatchers(
+                    "/css/**",
+                    "/js/**",
+                    "/images/**",
+                    "/fonts/**"
+                ).permitAll()
+                .requestMatchers("/uploads/**").permitAll() // [11주차] 포스터 이미지 : 누구나 (올리기는 글쓰기라서 로그인)
                 .requestMatchers("/admin/**").hasRole("ADMIN") // [6주차] 관리자만
-                .anyRequest().authenticated())                 // 나머지 : 로그인 필요
+                .anyRequest().authenticated() // 나머지 : 로그인 필요
+            )
             .formLogin(form -> form
                 .loginPage("/login")
                 .defaultSuccessUrl("/")
                 .failureUrl("/login?error")
-                .permitAll())
+                .permitAll()
+            )
             .logout(logout -> logout
                 .logoutUrl("/logout")
                 .logoutSuccessUrl("/login?logout")
                 .invalidateHttpSession(true)
-                .deleteCookies("JSESSIONID", "remember-me"));
+                .deleteCookies("JSESSIONID", "remember-me")
+            );
 
         return http.build();
     }
