@@ -28,18 +28,19 @@ public class PostService {
     private final PostRepository postRepository;
     private final MemberRepository memberRepository;
 
+    public static final int PAGE_SIZE = 10;
+
     public PostService(
             PostRepository postRepository,
-            MemberRepository memberRepository
-    ) {
+            MemberRepository memberRepository) {
+
         this.postRepository = postRepository;
         this.memberRepository = memberRepository;
     }
 
-    public static final int PAGE_SIZE = 10; // 한 페이지에 보여줄 글 수
+    // 게시글 페이징 조회
+    public Page<Post> findPage(int page) {
 
-    // [10주차] 단계 1: 페이지 목록 (page는 0부터)
-    public Page<Post> findPage(int page) { // 반환 타입은 Page
         PageRequest pageable = PageRequest.of(
                 Math.max(page, 0),
                 PAGE_SIZE,
@@ -47,11 +48,11 @@ public class PostService {
         );
 
         return postRepository.findAll(pageable);
-        // SELECT ... ORDER BY id DESC LIMIT 10 OFFSET page*10
     }
 
-    // [10주차] 단계 2: 페이지 목록 + 검색 (검색어가 없으면 전체)
+    // 게시글 검색 및 페이징
     public Page<Post> findPage(String keyword, int page) {
+
         PageRequest pageable = PageRequest.of(
                 Math.max(page, 0),
                 PAGE_SIZE,
@@ -59,21 +60,28 @@ public class PostService {
         );
 
         if (keyword == null || keyword.isBlank()) {
-            // 앞이 true면 뒤를 실행하지 않음
             return postRepository.findAll(pageable);
         }
 
-        return postRepository.search(keyword.trim(), pageable);
-        // 검색 결과도 10개씩
+        return postRepository.search(
+                keyword.trim(),
+                pageable
+        );
     }
 
-    // [11주차] 단계 3 : 바구니에 담긴 글들 (번호 목록으로 한 번에)
+    // 바구니에 담긴 게시글 조회
     public List<Post> findAllById(Collection<Long> ids) {
+
+        if (ids == null || ids.isEmpty()) {
+            return List.of();
+        }
+
         return postRepository.findAllById(ids);
-        // SELECT ... WHERE id IN (?, ?, ?)
     }
 
+    // 게시글 상세 조회
     public Post findById(Long id) {
+
         if (id == null) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -82,51 +90,67 @@ public class PostService {
         }
 
         return postRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "글이 존재하지 않습니다."
-                ));
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "글이 존재하지 않습니다."
+                        )
+                );
     }
 
+    // 전체 게시글 조회
     public List<Post> findAll() {
+
         return postRepository.findAll(
                 Sort.by(Sort.Direction.DESC, "id")
         );
     }
 
+    // 게시글 작성
     @Transactional
     public Post write(PostForm form, String username) {
-        validate(form);
 
-        if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException("로그인이 필요합니다.");
-        }
+        validate(form);
+        checkLogin(username);
 
         Member author = memberRepository.findByUsername(username)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("회원이 존재하지 않습니다."));
+                        new IllegalArgumentException(
+                                "회원이 존재하지 않습니다."
+                        )
+                );
 
         Post post = new Post();
+
         post.setTitle(form.getTitle().trim());
         post.setContent(form.getContent().trim());
         post.setAuthor(author);
         post.setCreatedAt(LocalDateTime.now());
-        post.setCapacity(form.getCapacity()); // [11주차] 단계 1 : 정원 (비우면 null = 일반 글)
+        post.setCapacity(form.getCapacity());
 
         return postRepository.save(post);
     }
 
+    // 게시글 수정 화면 조회
     public Post findForEdit(Long id) {
+
         Post post = findById(id);
+
         checkWriter(post);
+
         return post;
     }
 
+    // 게시글 수정
     @Transactional
     public Post edit(Long id, PostForm form) {
+
         validate(form);
 
-        Post post = findForEdit(id);
+        Post post = findById(id);
+
+        checkWriter(post);
+
         post.setTitle(form.getTitle().trim());
         post.setContent(form.getContent().trim());
         post.setUpdatedAt(LocalDateTime.now());
@@ -134,8 +158,10 @@ public class PostService {
         return postRepository.save(post);
     }
 
+    // 게시글 삭제
     @Transactional
     public void delete(Long id) {
+
         Post post = findById(id);
 
         if (!isAdmin()) {
@@ -145,38 +171,67 @@ public class PostService {
         postRepository.delete(post);
     }
 
-    private void checkWriter(Post post) {
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-        String loginUsername = authentication.getName();
+    // 로그인 확인
+    private void checkLogin(String username) {
 
-        if (post.getAuthor() == null
-                || !post.getAuthor().getUsername().equals(loginUsername)) {
+        if (username == null || username.isBlank()) {
             throw new AccessDeniedException(
-                    "본인이 쓴 글만 수정·삭제할 수 있습니다."
+                    "로그인이 필요합니다."
             );
         }
     }
 
-    private boolean isAdmin() {
+    // 작성자 권한 확인
+    private void checkWriter(Post post) {
+
         Authentication authentication =
                 SecurityContextHolder.getContext().getAuthentication();
 
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority ->
-                        authority.getAuthority().equals("ROLE_ADMIN"));
-    }
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || "anonymousUser".equals(authentication.getName())) {
 
-    private void validate(PostForm form) {
-        if (form == null) {
-            throw new IllegalArgumentException("입력 내용을 확인하세요.");
+            throw new AccessDeniedException(
+                    "로그인이 필요합니다."
+            );
         }
 
-        // [11주차] 단계 1 : 모집 인원은 1~100명
-        if (form.getCapacity() != null
-                && (form.getCapacity() < 1 || form.getCapacity() > 100)) {
+        String loginUsername = authentication.getName();
+
+        if (post.getAuthor() == null
+                || !post.getAuthor().getUsername().equals(loginUsername)) {
+
+            throw new AccessDeniedException(
+                    "본인이 작성한 게시글만 수정·삭제할 수 있습니다."
+            );
+        }
+    }
+
+    // 관리자 확인
+    private boolean isAdmin() {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || "anonymousUser".equals(authentication.getName())) {
+
+            return false;
+        }
+
+        return authentication.getAuthorities().stream()
+                .anyMatch(authority ->
+                        "ROLE_ADMIN".equals(authority.getAuthority())
+                );
+    }
+
+    // 입력값 검증
+    private void validate(PostForm form) {
+
+        if (form == null) {
             throw new IllegalArgumentException(
-                    "모집 인원은 1~100명으로 입력하세요."
+                    "입력 내용을 확인하세요."
             );
         }
 
@@ -185,6 +240,7 @@ public class PostService {
 
         if (title == null || title.isBlank()
                 || content == null || content.isBlank()) {
+
             throw new IllegalArgumentException(
                     "제목과 내용을 모두 입력하세요."
             );
@@ -193,6 +249,15 @@ public class PostService {
         if (title.trim().length() > 100) {
             throw new IllegalArgumentException(
                     "제목은 100자까지 입력할 수 있습니다."
+            );
+        }
+
+        if (form.getCapacity() != null
+                && (form.getCapacity() < 1
+                || form.getCapacity() > 100)) {
+
+            throw new IllegalArgumentException(
+                    "모집 인원은 1~100명으로 입력하세요."
             );
         }
     }

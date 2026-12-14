@@ -1,26 +1,41 @@
 package com.example.demo.model.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-import com.example.demo.model.dto.SeatMessage;
 import com.example.demo.model.dto.Notification;
+import com.example.demo.model.dto.SeatMessage;
 
-@Component // [12주차] 단계 3 : 트랜잭션이 커밋된 뒤에 실시간 메시지를 보낸다
+@Component
 public class RealtimeNotifier {
 
-    @Autowired
-    private SimpMessagingTemplate messagingTemplate; // 브로커로 메시지를 보내는 도구(스프링 지원)
+    private final SimpMessagingTemplate messagingTemplate;
 
-    @TransactionalEventListener // 기본 = AFTER_COMMIT : 커밋이 성공했을 때만 (롤백되면 보내지 않는다)
-    public void sendSeats(SeatMessage message) {
-        messagingTemplate.convertAndSend("/topic/seats", message); // /topic/seats 를 구독한 모든 사람에게
+    public RealtimeNotifier(SimpMessagingTemplate messagingTemplate) {
+        this.messagingTemplate = messagingTemplate;
     }
 
-    @TransactionalEventListener // 단계4 : 개인알림도커밋뒤에
+    // 모집글의 남은 자리 실시간 전송
+    // DB 트랜잭션 커밋 이후 실행
+    @TransactionalEventListener
+    public void sendSeats(SeatMessage message) {
+
+        messagingTemplate.convertAndSend(
+                "/topic/seats",
+                message
+        );
+    }
+
+    // 특정 회원에게 개인 알림 전송
+    // DB 트랜잭션 커밋 이후 실행
+    @TransactionalEventListener
     public void sendNotification(Notification notification) {
-        messagingTemplate.convertAndSendToUser(notification.to(), "/queue/notifications", notification); // 그사람에게만
+
+        messagingTemplate.convertAndSendToUser(
+                notification.to(),
+                "/queue/notifications",
+                notification
+        );
     }
 }

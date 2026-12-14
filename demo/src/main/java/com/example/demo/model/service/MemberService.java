@@ -1,3 +1,4 @@
+```java
 package com.example.demo.model.service;
 
 import java.util.List;
@@ -5,6 +6,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -99,5 +102,16 @@ public class MemberService implements UserDetailsService {
         }
 
         memberRepository.delete(member);
+    }
+
+    private void checkNotMe(Member member) {
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication != null
+                && authentication.getName().equals(member.getUsername())) {
+            throw new IllegalArgumentException(
+                    "현재 로그인한 회원은 삭제할 수 없습니다.");
+        }
     }
 }

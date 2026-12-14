@@ -1,4 +1,4 @@
-
+```java
 package com.example.demo.controller;
 
 import java.security.Principal;
@@ -22,9 +22,14 @@ public class CommentController {
     @PostMapping // 댓글쓰기: POST /board/3/comments (로그인필요)
     public String write(
             @PathVariable("postId") Long postId,
-            @RequestParam(defaultValue = "") String content,
+            @RequestParam(name = "content", defaultValue = "") String content,
             Principal principal
     ) {
+
+        if (principal == null) {
+            return "redirect:/login";
+        }
+
         try {
             commentService.write(postId, content, principal.getName());
             return "redirect:/board/" + postId + "#comments"; // 댓글 위치로

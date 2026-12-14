@@ -1,5 +1,4 @@
 package com.example.demo.model.domain;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -54,11 +54,25 @@ public class Post {
     private List<Comment> comments = new ArrayList<>();
 
     // [11주차] 단계1 : 모집글(정원이있으면모집글, null 이면일반글)
-private Integer capacity; // 정원(모집인원)
-@Column(nullable = false) // 신청한인원(신청확정마다1 증가)
-private int appliedCount = 0;
-private String posterFile; // 포스터이미지: uploads/ 에저장된파일이름(단계2)
-public boolean isRecruit() { return capacity != null; }                         // 모집글인가
-public boolean isFull() { return isRecruit() && appliedCount >= capacity; }     // 마감인가
-public int getRemaining() { return isRecruit() ? capacity -appliedCount : 0; } // 남은자리
+
+    @Column
+    private Integer capacity; // 정원(모집인원)
+
+    @Column(name = "applied_count", nullable = false) // 신청한인원(신청확정마다1 증가)
+    private int appliedCount = 0;
+
+    @Column(name = "poster_file", length = 255)
+    private String posterFile; // 포스터이미지: uploads/ 에저장된파일이름(단계2)
+
+    public boolean isRecruit() {
+        return capacity != null;
+    } // 모집글인가
+
+    public boolean isFull() {
+        return isRecruit() && appliedCount >= capacity;
+    } // 마감인가
+
+    public int getRemaining() {
+        return isRecruit() ? capacity - appliedCount : 0;
+    } // 남은자리
 }
