@@ -26,7 +26,11 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/",
                     "/hello",
+                    "/testdb",
                     "/detailed_web.html",
+                    "/detailed_communication.html",
+                    "/detailed_creative.html",
+                    "/detailed_goals.html",
                     "/login",
                     "/signup",
                     "/error"

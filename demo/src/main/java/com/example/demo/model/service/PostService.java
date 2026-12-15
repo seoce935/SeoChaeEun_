@@ -69,6 +69,17 @@ public class PostService {
         );
     }
 
+    public Page<Post> findMyPage(String username, int page) {
+        PageRequest pageable = PageRequest.of(
+                Math.max(page, 0),
+                PAGE_SIZE
+        );
+        return postRepository.findByAuthor_UsernameOrderByCreatedAtDesc(
+                username,
+                pageable
+        );
+    }
+
     // 바구니에 담긴 게시글 조회
     public List<Post> findAllById(Collection<Long> ids) {
 
@@ -96,6 +107,13 @@ public class PostService {
                                 "글이 존재하지 않습니다."
                         )
                 );
+    }
+
+    @Transactional
+    public Post read(Long id) {
+        Post post = findById(id);
+        post.setViewCount(post.getViewCount() + 1);
+        return post;
     }
 
     // 전체 게시글 조회
@@ -198,8 +216,8 @@ public class PostService {
 
         String loginUsername = authentication.getName();
 
-        if (post.getAuthor() == null
-                || !post.getAuthor().getUsername().equals(loginUsername)) {
+        if (!isAdmin() && (post.getAuthor() == null
+                || !post.getAuthor().getUsername().equals(loginUsername))) {
 
             throw new AccessDeniedException(
                     "본인이 작성한 게시글만 수정·삭제할 수 있습니다."

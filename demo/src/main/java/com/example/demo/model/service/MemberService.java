@@ -1,9 +1,7 @@
-```java
 package com.example.demo.model.service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -25,35 +23,55 @@ import com.example.demo.model.repository.PostRepository;
 @Service
 public class MemberService implements UserDetailsService {
 
-    @Autowired
-    private MemberRepository memberRepository;
+    private final MemberRepository memberRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final PostRepository postRepository;
+    private final CommentRepository commentRepository;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    public MemberService(
+            MemberRepository memberRepository,
+            PasswordEncoder passwordEncoder,
+            PostRepository postRepository,
+            CommentRepository commentRepository) {
 
-    @Autowired
-    private PostRepository postRepository;
+        this.memberRepository = memberRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.postRepository = postRepository;
+        this.commentRepository = commentRepository;
+    }
 
-    @Autowired
-    private CommentRepository commentRepository;
-
+    // 회원가입
+    @Transactional
     public Member signup(MemberForm form) {
+
+        if (form == null
+                || form.getUsername() == null
+                || form.getUsername().isBlank()
+                || form.getPassword() == null
+                || form.getPassword().isBlank()
+                || form.getName() == null
+                || form.getName().isBlank()) {
+            throw new IllegalArgumentException("회원 정보를 입력해주세요.");
+        }
+
         if (memberRepository.existsByUsername(form.getUsername())) {
             throw new IllegalArgumentException("이미 사용 중인 아이디입니다.");
         }
 
         Member member = new Member();
-        member.setUsername(form.getUsername());
+        member.setUsername(form.getUsername().trim());
         member.setPassword(passwordEncoder.encode(form.getPassword()));
-        member.setName(form.getName());
+        member.setName(form.getName().trim());
         member.setRole("USER");
 
         return memberRepository.save(member);
     }
 
+    // 로그인 시 회원 정보 조회
     @Override
     public UserDetails loadUserByUsername(String username)
             throws UsernameNotFoundException {
+
         Member member = memberRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException(
                         "회원을 찾을 수 없습니다: " + username));
@@ -65,30 +83,43 @@ public class MemberService implements UserDetailsService {
                 .build();
     }
 
+    // 아이디로 회원 조회
+    @Transactional(readOnly = true)
     public Member findByUsername(String username) {
         return memberRepository.findByUsername(username)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "회원이 존재하지 않습니다: " + username));
     }
 
+    // 전체 회원 조회
+    @Transactional(readOnly = true)
     public List<Member> findAll() {
         return memberRepository.findAll(Sort.by("id"));
     }
 
+    // 관리자 권한으로 회원 권한 변경
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
     public Member changeRole(Long id, String role) {
+
+        if (!"USER".equals(role) && !"ADMIN".equals(role)) {
+            throw new IllegalArgumentException("올바르지 않은 권한입니다.");
+        }
+
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "회원이 존재하지 않습니다: " + id));
 
         member.setRole(role);
+
         return memberRepository.save(member);
     }
 
+    // 관리자 권한으로 회원 삭제
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
     public void deleteMember(Long id) {
+
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "회원이 존재하지 않습니다."));
@@ -104,12 +135,16 @@ public class MemberService implements UserDetailsService {
         memberRepository.delete(member);
     }
 
+    // 현재 로그인한 관리자 본인 삭제 방지
     private void checkNotMe(Member member) {
+
         Authentication authentication =
                 SecurityContextHolder.getContext().getAuthentication();
 
         if (authentication != null
+                && authentication.isAuthenticated()
                 && authentication.getName().equals(member.getUsername())) {
+
             throw new IllegalArgumentException(
                     "현재 로그인한 회원은 삭제할 수 없습니다.");
         }

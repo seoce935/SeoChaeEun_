@@ -40,7 +40,7 @@ public class CartController {
             Model model) {
 
         if (principal == null) {
-            return "redirect:/member/login";
+            return "redirect:/login";
         }
 
         model.addAttribute(
@@ -107,7 +107,7 @@ public class CartController {
             RedirectAttributes redirect) {
 
         if (principal == null) {
-            return "redirect:/member/login";
+            return "redirect:/login";
         }
 
         Set<Long> cart = getCart(session);

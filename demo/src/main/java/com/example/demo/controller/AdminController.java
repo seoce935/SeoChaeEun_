@@ -1,7 +1,7 @@
 package com.example.demo.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,34 +12,39 @@ import com.example.demo.model.service.MemberService;
 
 @Controller
 public class AdminController {
+    private final MemberService memberService;
 
-    @Autowired
-    private MemberService memberService;
-
-    @GetMapping("/members-api") // 우리가 만든 JSON API 를 fetch 로 사용하는 회원 관리 화면
-    public String membersApi() {
-        return "admin/members-api"; // 데이터는 화면이 API 로 가져온다
+    public AdminController(MemberService memberService) {
+        this.memberService = memberService;
     }
 
-    @PostMapping("/members/{id}/role") // POST /admin/members/3/role
-    public String changeRole(
-            @PathVariable Long id,
-            @RequestParam String role,
-            RedirectAttributes redirect) {
+    @GetMapping("/admin/members")
+    public String members(Model model) {
+        model.addAttribute("members", memberService.findAll());
+        return "admin/members";
+    }
+
+    @GetMapping("/admin/members-api")
+    public String membersApi() {
+        return "admin/members-api";
+    }
+
+    @PostMapping("/admin/members/{id}/role")
+    public String changeRole(@PathVariable Long id, @RequestParam String role, RedirectAttributes redirect) {
         try {
             memberService.changeRole(id, role);
-            redirect.addFlashAttribute("message", "권한을" + role + " (으)로변경했습니다.");
+            redirect.addFlashAttribute("message", "권한이 변경되었습니다.");
         } catch (IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }
-        return "redirect:/admin/members"; // 새로고침중복전송방지(PRG 패턴)
+        return "redirect:/admin/members";
     }
 
-    @PostMapping("/members/{id}/delete") // POST /admin/members/3/delete
+    @PostMapping("/admin/members/{id}/delete")
     public String delete(@PathVariable Long id, RedirectAttributes redirect) {
         try {
             memberService.deleteMember(id);
-            redirect.addFlashAttribute("message", "회원을삭제했습니다.");
+            redirect.addFlashAttribute("message", "회원을 삭제했습니다.");
         } catch (IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }

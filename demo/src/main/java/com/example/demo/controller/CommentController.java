@@ -2,7 +2,6 @@ package com.example.demo.controller;
 
 import java.security.Principal;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,33 +10,64 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.model.service.CommentService;
 
-@Controller // 댓글 컨트롤러 : 처리 후 글 상세 화면으로 돌아간다
-@RequestMapping("/board/{postId}/comments") // 댓글은 글 아래에 있다 → 주소도 글 아래
+@Controller
+@RequestMapping("/board/{postId}/comments")
 public class CommentController {
 
-    @Autowired
-    private CommentService commentService;
+    private final CommentService commentService;
 
-    @PostMapping // 댓글쓰기: POST /board/3/comments (로그인필요)
+    public CommentController(CommentService commentService) {
+        this.commentService = commentService;
+    }
+
+    // 댓글 작성
+    @PostMapping
     public String write(
             @PathVariable("postId") Long postId,
-            @RequestParam(defaultValue = "") String content,
-            Principal principal
-    ) {
+            @RequestParam(name = "content", defaultValue = "") String content,
+            Principal principal) {
+
+        if (principal == null) {
+            return "redirect:/login";
+        }
+
         try {
-            commentService.write(postId, content, principal.getName());
-            return "redirect:/board/" + postId + "#comments"; // 댓글 위치로
-        } catch (IllegalArgumentException e) { // 빈 댓글, 500자 초과
-            return "redirect:/board/" + postId + "?commentError#comments";
+            commentService.write(
+                    postId,
+                    content,
+                    principal.getName()
+            );
+
+            return "redirect:/board/" + postId + "#comments";
+
+        } catch (IllegalArgumentException e) {
+
+            return "redirect:/board/" + postId
+                    + "?commentError#comments";
         }
     }
 
-    @PostMapping("/{id}/delete") // 댓글삭제: POST /board/3/comments/7/delete
+    // 댓글 삭제
+    @PostMapping("/{id}/delete")
     public String delete(
             @PathVariable("postId") Long postId,
-            @PathVariable("id") Long id
-    ) {
-        commentService.delete(id);
-        return "redirect:/board/" + postId + "?commentDeleted#comments";
+            @PathVariable("id") Long id,
+            Principal principal) {
+
+        if (principal == null) {
+            return "redirect:/login";
+        }
+
+        try {
+            commentService.delete(id);
+
+            return "redirect:/board/" + postId
+                    + "?commentDeleted#comments";
+
+        } catch (IllegalArgumentException e) {
+
+            return "redirect:/board/" + postId
+                    + "?commentError#comments";
+        }
     }
 }

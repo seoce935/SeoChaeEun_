@@ -166,6 +166,35 @@ strong {
   height: 90.4px;
 }
 
+.hero-title-wrap {
+  gap: 16px;
+}
+
+.hero-title-wrap .avatar-image-large {
+  flex-shrink: 0;
+}
+
+.hero-title-wrap .hero-title {
+  flex: 1 1 220px;
+  font-size: clamp(1.9rem, 7vw, 3.875rem);
+  line-height: 1.15;
+}
+
+@media (max-width: 575px) {
+  .hero-title-wrap {
+    flex-wrap: wrap;
+  }
+
+  .hero-title-wrap .avatar-image-large {
+    width: 72px;
+    height: 72px;
+  }
+
+  .hero-title-wrap .hero-title {
+    margin-left: 0 !important;
+  }
+}
+
 
 /*---------------------------------------
   PRE LOADER               
@@ -644,6 +673,22 @@ strong {
   transition: all 0.5s;
 }
 
+.services-card-link,
+.services-card-link:hover {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.services-card-link:focus-visible {
+  outline: 3px solid var(--secondary-color);
+  outline-offset: 4px;
+}
+
+.services-description {
+  max-width: 34rem;
+}
+
 .services-thumb-up {
   position: relative;
   bottom: 50px;
@@ -677,6 +722,75 @@ strong {
   font-size: 90px;
   position: relative;
   bottom: 15px;
+}
+
+.service-detail-hero {
+  background: var(--section-bg-color);
+  padding: 96px 0 64px;
+}
+
+.service-detail-eyebrow {
+  color: var(--secondary-color);
+  font-size: var(--copyright-font-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+}
+
+.service-detail-hero h1 {
+  font-size: clamp(1.9rem, 8vw, 4.5rem);
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.service-detail-icon {
+  align-items: center;
+  background: var(--primary-color);
+  border-radius: var(--border-radius-medium);
+  color: var(--white-color);
+  display: inline-flex;
+  font-size: 42px;
+  height: 84px;
+  justify-content: center;
+  margin-bottom: 24px;
+  width: 84px;
+}
+
+.service-detail-panel {
+  background: var(--white-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-medium);
+  height: 100%;
+  padding: 32px;
+}
+
+.service-detail-panel h2 {
+  font-size: var(--h5-font-size);
+  letter-spacing: -1px;
+}
+
+.service-detail-panel p,
+.service-detail-panel li {
+  font-size: 16px;
+}
+
+.service-detail-panel li + li {
+  margin-top: 8px;
+}
+
+.service-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 575px) {
+  .service-detail-hero {
+    padding: 72px 0 48px;
+  }
+
+  .service-detail-panel {
+    padding: 24px;
+  }
 }
 
 .services-thumb:hover .services-price-wrap {

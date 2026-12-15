@@ -1,4 +1,4 @@
-package com.example.demo.model.dto;
+package com.example.demo.model.repository;
 
 import java.util.Optional;
 
@@ -16,16 +16,19 @@ import jakarta.persistence.LockModeType;
 
 public interface PostRepository extends JpaRepository<Post, Long> {
 
+    Page<Post> findByAuthor_UsernameOrderByCreatedAtDesc(
+            String username,
+            Pageable pageable
+    );
+
+    // 9주차: 작성자가 작성한 게시글이 있는지 확인
+    boolean existsByAuthor(Member author);
+
+    // 10주차: 제목 또는 내용으로 게시글 검색
     @Query("SELECT p FROM Post p WHERE p.title LIKE %:keyword% OR p.content LIKE %:keyword%")
     Page<Post> search(@Param("keyword") String keyword, Pageable pageable);
 
-    boolean existsByAuthor(Member author); // 이 회원이 쓴 글이 있는지
-
-    // [10주차] 단계 2 : 제목 또는 내용에 검색어가 들어간 글 (JPQL)
-@Query("SELECT p FROM Post p WHERE p.title LIKE %:keyword% OR p.content LIKE %:keyword%")
-Page<Post> search(@Param("keyword") String keyword, Pageable pageable);
-
-    // [13주차] 단계3 : 비관적잠금= SELECT ... FOR UPDATE (먼저잡은트랜잭션이끝날때까지다른트랜잭션은기다린다)
+    // 13주차: 신청 동시성 제어를 위한 비관적 잠금
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM Post p WHERE p.id = :id")
     Optional<Post> findByIdForUpdate(@Param("id") Long id);

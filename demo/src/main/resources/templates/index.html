@@ -42,10 +42,11 @@
             /* [6주차] 메뉴가 늘어나도 한 줄 유지 */
             .navbar-nav .nav-link, .navbar .custom-btn { white-space: nowrap; }
             @media (min-width: 992px) {
-                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 12px; margin-right: 12px; }
+                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 5px; margin-right: 5px; }
+                .navbar-nav.ms-lg-5 { margin-left: 1rem !important; }
             }
             @media (min-width: 992px) and (max-width: 1199px) {
-                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 7px; margin-right: 7px; font-size: 15px; }
+                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 3px; margin-right: 3px; font-size: 14px; }
                 .navbar i.navbar-icon { display: none; }
             }
         </style>
@@ -112,6 +113,10 @@ https://templatemo.com/tm-578-first-portfolio
 
                         <!-- [5주차] 회원 전용 페이지 : 로그인하지 않으면 로그인 화면으로 이동 -->
                         <li class="nav-item">
+                            <a class="nav-link" th:href="@{/board}"><i class="bi-chat-square-text me-1"></i>게시판</a>
+                        </li>
+
+                        <li class="nav-item">
                             <a class="nav-link" th:href="@{/testdb}">회원목록</a>
                         </li>
 
@@ -166,7 +171,7 @@ https://templatemo.com/tm-578-first-portfolio
                         <div class="col-lg-7 col-12">
                             <div class="hero-text">
                                 <div class="hero-title-wrap d-flex align-items-center mb-4">
-                                    <img th:src="@{/images/profile.jpg}" class="avatar-image avatar-image-large img-fluid" alt="">
+                                    <img th:src="@{/images/profile.png}" class="avatar-image avatar-image-large img-fluid" alt="">
 
                                     <h1 class="hero-title ms-3 mb-0">안녕하세요, 여러분!</h1>
                                 </div>
@@ -202,7 +207,7 @@ https://templatemo.com/tm-578-first-portfolio
                                 <div class="section-title-wrap d-flex justify-content-end align-items-center mb-4">
                                     <h2 class="text-white me-4 mb-0">My Story</h2>
 
-                                    <img th:src="@{/images/profile.jpg}" class="avatar-image img-fluid" alt="">
+                                    <img th:src="@{/images/profile.png}" class="avatar-image img-fluid" alt="">
                                 </div>
 
                                 <h3 class="pt-2 mb-3">a little bit about Joshua</h3>
@@ -332,87 +337,55 @@ https://templatemo.com/tm-578-first-portfolio
 
                             <div class="row pt-lg-5">
                                 <div class="col-lg-6 col-12">
-                                    <div class="services-thumb">
+                                    <a href="/detailed_web.html" class="services-thumb services-card-link" aria-label="WEB 상세 페이지">
                                         <div class="d-flex flex-wrap align-items-center border-bottom mb-4 pb-3">
-                                            <h3 class="mb-0">(웹)Websites</h3>
-
-                                            <div class="services-price-wrap ms-auto">
-                                                <p class="services-price-text mb-0">$2,400</p>
-                                                <div class="services-price-overlay"></div>
-                                            </div>
+                                            <h3 class="mb-0">WEB</h3>
+                                            <span class="custom-btn custom-border-btn btn mt-3 mt-sm-0 ms-sm-auto">자세히 보기</span>
                                         </div>
-
-                                        <p>You may want to explore Too CSS for great collection of free HTML CSS templates.</p>
-
-                                        <a href="/detailed_web.html" target="_blank" rel="noopener noreferrer" class="custom-btn custom-border-btn btn mt-3">Discover More</a>
-
+                                        <p class="services-description">웹을 통해 다양한 것을 배우고 나만의 공간을 만들어 갑니다.</p>
                                         <div class="services-icon-wrap d-flex justify-content-center align-items-center">
-                                            <i class="services-icon bi-globe"></i>
+                                            <i class="services-icon bi-globe" aria-hidden="true"></i>
                                         </div>
-                                    </div>
+                                    </a>
                                 </div>
 
                                 <div class="col-lg-6 col-12">
-                                    <div class="services-thumb services-thumb-up">
+                                    <a href="/detailed_communication.html" class="services-thumb services-thumb-up services-card-link" aria-label="COMMUNICATION 상세 페이지">
                                         <div class="d-flex flex-wrap align-items-center border-bottom mb-4 pb-3">
-                                            <h3 class="mb-0">(AI)인공지능</h3>
-
-                                            <div class="services-price-wrap ms-auto">
-                                                <p class="services-price-text mb-0">$1,200</p>
-                                                <div class="services-price-overlay"></div>
-                                            </div>
+                                            <h3 class="mb-0">COMMUNICATION</h3>
+                                            <span class="custom-btn custom-border-btn btn mt-3 mt-sm-0 ms-sm-auto">자세히 보기</span>
                                         </div>
-
-                                        <p>You can explore more CSS templates on TemplateMo website by browsing through different tags.</p>
-
-                                        <a href="#" class="custom-btn custom-border-btn btn mt-3">Discover More</a>
-
+                                        <p class="services-description">다른 사람들과 생각을 나누고 함께하는 과정을 중요하게 생각합니다.</p>
                                         <div class="services-icon-wrap d-flex justify-content-center align-items-center">
-                                            <i class="services-icon bi-anthropic"></i>
+                                            <i class="services-icon bi-chat-dots" aria-hidden="true"></i>
                                         </div>
-                                    </div>
+                                    </a>
                                 </div>
 
                                 <div class="col-lg-6 col-12">
-                                    <div class="services-thumb">
+                                    <a href="/detailed_creative.html" class="services-thumb services-card-link" aria-label="CREATIVE 상세 페이지">
                                         <div class="d-flex flex-wrap align-items-center border-bottom mb-4 pb-3">
-                                            <h3 class="mb-0">(보안)Security</h3>
-
-                                            <div class="services-price-wrap ms-auto">
-                                                <p class="services-price-text mb-0">$3,600</p>
-                                                <div class="services-price-overlay"></div>
-                                            </div>
+                                            <h3 class="mb-0">CREATIVE</h3>
+                                            <span class="custom-btn custom-border-btn btn mt-3 mt-sm-0 ms-sm-auto">자세히 보기</span>
                                         </div>
-
-                                        <p>If you need a customized ecommerce website for your business, feel free to discuss with me.</p>
-
-                                        <a href="#" class="custom-btn custom-border-btn btn mt-3">Discover More</a>
-
+                                        <p class="services-description">평소 다양한 아이디어를 떠올리고 새로운 방식으로 표현하는 것을 좋아합니다.</p>
                                         <div class="services-icon-wrap d-flex justify-content-center align-items-center">
-                                            <i class="services-icon bi-phone"></i>
+                                            <i class="services-icon bi-lightbulb" aria-hidden="true"></i>
                                         </div>
-                                    </div>
+                                    </a>
                                 </div>
 
                                 <div class="col-lg-6 col-12">
-                                    <div class="services-thumb services-thumb-up">
+                                    <a href="/detailed_goals.html" class="services-thumb services-thumb-up services-card-link" aria-label="GOALS 상세 페이지">
                                         <div class="d-flex flex-wrap align-items-center border-bottom mb-4 pb-3">
-                                            <h3 class="mb-0">(게임)GAME</h3>
-
-                                            <div class="services-price-wrap ms-auto">
-                                                <p class="services-price-text mb-0">$1,450</p>
-                                                <div class="services-price-overlay"></div>
-                                            </div>
+                                            <h3 class="mb-0">GOALS</h3>
+                                            <span class="custom-btn custom-border-btn btn mt-3 mt-sm-0 ms-sm-auto">자세히 보기</span>
                                         </div>
-
-                                        <p>To list your website first on any search engine, we will work together. First Portfolio is one-page CSS Template for free download.</p>
-
-                                        <a href="#" class="custom-btn custom-border-btn btn mt-3">Discover More</a>
-
+                                        <p class="services-description">작은 목표부터 하나씩 이루며 꾸준히 성장하고 싶습니다.</p>
                                         <div class="services-icon-wrap d-flex justify-content-center align-items-center">
-                                            <i class="services-icon bi-google"></i>
+                                            <i class="services-icon bi-flag" aria-hidden="true"></i>
                                         </div>
-                                    </div>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -667,47 +640,3 @@ https://templatemo.com/tm-578-first-portfolio
 
     </body>
 </html>
-
-<!--
-  [6주차 제공] 내 포트폴리오 index.html 에 권한(ROLE)별 메뉴 추가하기
-  (5주차 네비게이션을 반영한 index.html 을 직접 꾸민 학생은 전체 덮어쓰기 대신 아래 ①~③ 만 수정하세요.)
-  ※ 5주차 교체부분(sec 네임스페이스, 로그인/로그아웃 버튼)이 먼저 반영되어 있어야 합니다.
--->
-
-<!-- ① <head> 안 [5주차] <style> 의 마지막 줄 a.navbar-icon:hover { ... } 바로 아래에 추가 -->
-            /* [6주차] 권한(ROLE) 배지, 관리자 메뉴 */
-            .role-badge { font-size: 11px; font-weight: var(--font-weight-bold); padding: 2px 8px; border-radius: 20px; color: var(--white-color); vertical-align: middle; }
-            .role-ADMIN   { background: #e05260; }
-            .role-MANAGER { background: #f0a030; }
-            .role-USER    { background: var(--secondary-color); }
-            .navbar .nav-link.nav-link-admin { color: #e05260; }
-            /* [6주차] 메뉴가 늘어나도 한 줄 유지 */
-            .navbar-nav .nav-link, .navbar .custom-btn { white-space: nowrap; }
-            @media (min-width: 992px) {
-                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 12px; margin-right: 12px; }
-            }
-            @media (min-width: 992px) and (max-width: 1199px) {
-                .navbar-expand-lg .navbar-nav .nav-link { margin-left: 7px; margin-right: 7px; font-size: 15px; }
-                .navbar i.navbar-icon { display: none; }
-            }
-
-
-<!-- ② 메뉴의 [5주차] 회원목록 <li> 바로 아래(</ul> 위)에 추가 -->
-                        <!-- [6주차] 로그인한 사람만 보이는 메뉴 : 내 정보 -->
-                        <li class="nav-item" sec:authorize="isAuthenticated()">
-                            <a class="nav-link" th:href="@{/mypage}">내 정보</a>
-                        </li>
-
-                        <!-- [6주차] 관리자(ROLE_ADMIN)만 보이는 메뉴 : 메뉴를 숨겨도 주소(URL) 직접 입력은 막지 못한다! -->
-                        <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                            <a class="nav-link nav-link-admin" th:href="@{/admin/members}"><i class="bi-shield-lock me-1"></i>관리자</a>
-                        </li>
-
-
-<!-- ③ PC 화면 로그인 후 영역의 <span class="navbar-user me-3">...님</span> 한 줄을 아래로 교체 -->
-                            <span class="navbar-user me-3"><strong sec:authentication="name">user</strong>님
-                                <!-- [6주차] 내 권한 배지 : hasRole('권한') 이 true 인 것만 표시 -->
-                                <span sec:authorize="hasRole('ADMIN')" class="role-badge role-ADMIN">ADMIN</span>
-                                <span sec:authorize="hasRole('MANAGER')" class="role-badge role-MANAGER">MANAGER</span>
-                                <span sec:authorize="hasRole('USER')" class="role-badge role-USER">USER</span>
-                            </span>

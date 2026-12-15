@@ -44,11 +44,25 @@ public class BoardController {
         return "board/list";
     }
 
+    @GetMapping("/my")
+    public String myPosts(
+            @RequestParam(defaultValue = "0") int page,
+            Principal principal,
+            Model model
+    ) {
+        Page<Post> posts = postService.findMyPage(principal.getName(), page);
+        model.addAttribute("posts", posts.getContent());
+        model.addAttribute("page", posts);
+        model.addAttribute("listTitle", "내가 쓴 글");
+        model.addAttribute("pageUrl", "/board/my");
+        return "board/list";
+    }
+
     @GetMapping("/{id}") // 상세 : GET /board/3 (누구나)
     public String detail(@PathVariable Long id, Model model) {
-        Post post = postService.findById(id); // (연습문제를 했다면 read(id))
+        Post post = postService.read(id); // (연습문제를 했다면 read(id))
         model.addAttribute("post", post);
-        model.addAttribute("comments", commentService.findByPost(post)); // 댓글 목록 → 화면에 댓글 영역
+        model.addAttribute("comments", commentService.findByPost(post.getId())); // 댓글 목록 → 화면에 댓글 영역
         return "board/detail";
     }
 

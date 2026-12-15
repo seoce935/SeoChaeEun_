@@ -81,6 +81,7 @@
                                   onsubmit="return confirm('정말 삭제하시겠습니까?');">
                                 <button type="submit" class="btn btn-outline-danger btn-sm-custom"><i class="bi-trash me-1"></i>삭제</button>
                             </form>
+                            <a sec:authorize="hasRole('ADMIN')" th:unless="${isWriter}" th:href="@{/board/{id}/edit(id=${post.id})}" class="btn btn-outline-primary btn-sm-custom"><i class="bi-pencil me-1"></i>수정</a>
                             <form th:unless="${isWriter}" sec:authorize="hasRole('ADMIN')" th:action="@{/board/{id}/delete(id=${post.id})}" method="post" class="m-0"
                                   onsubmit="return confirm('관리자 권한으로 삭제하시겠습니까?');">
                                 <button type="submit" class="btn btn-outline-danger btn-sm-custom"><i class="bi-shield-lock me-1"></i>관리자 삭제</button>

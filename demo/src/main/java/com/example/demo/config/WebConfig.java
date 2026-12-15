@@ -9,6 +9,9 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/images/**")
+                .addResourceLocations("classpath:/images/");
+
         registry.addResourceHandler("/uploads/**") // 주소: /uploads/파일이름, 로그인 필요
                 .addResourceLocations("file:uploads/"); // 실제 위치 상대 경로: 프로젝트 폴더/uploads/
     }

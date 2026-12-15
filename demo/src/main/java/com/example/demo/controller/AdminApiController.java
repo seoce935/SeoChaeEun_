@@ -10,7 +10,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.model.service.MemberService;
 
-@Controller
+// @Controller disabled: AdminController owns these same routes.
 public class AdminApiController {
 
     @Autowired

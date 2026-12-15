@@ -24,6 +24,13 @@ public class DemoController {
         this.testService = testService;
     }
 
+    @GetMapping("/testdb")
+    public String getAllTestDBs(Model model) {
+        List<TestDB> users = testService.findAll();
+        model.addAttribute("users", users);
+        return "testdb";
+    }
+
     // // 클래스 하단 작성
     // @Autowired
     // Testservice testService; // DemoController 클래스 아래 객체 주입
