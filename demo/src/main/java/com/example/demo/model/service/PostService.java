@@ -13,13 +13,17 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.domain.Post;
 import com.example.demo.model.dto.PostForm;
 import com.example.demo.model.repository.MemberRepository;
+import com.example.demo.model.repository.EnrollmentRepository;
 import com.example.demo.model.repository.PostRepository;
+import org.springframework.dao.DataAccessException;
 
 @Service
 @Transactional(readOnly = true)
@@ -27,15 +31,21 @@ public class PostService {
 
     private final PostRepository postRepository;
     private final MemberRepository memberRepository;
+    private final FileStore fileStore;
+    private final EnrollmentRepository enrollmentRepository;
 
     public static final int PAGE_SIZE = 10;
 
     public PostService(
             PostRepository postRepository,
-            MemberRepository memberRepository) {
+            MemberRepository memberRepository,
+            FileStore fileStore,
+            EnrollmentRepository enrollmentRepository) {
 
         this.postRepository = postRepository;
         this.memberRepository = memberRepository;
+        this.fileStore = fileStore;
+        this.enrollmentRepository = enrollmentRepository;
     }
 
     // 게시글 페이징 조회
@@ -145,8 +155,14 @@ public class PostService {
         post.setAuthor(author);
         post.setCreatedAt(LocalDateTime.now());
         post.setCapacity(form.getCapacity());
-
-        return postRepository.save(post);
+        String posterFile = fileStore.save(form.getPoster());
+        post.setPosterFile(posterFile);
+        try {
+            return postRepository.saveAndFlush(post);
+        } catch (DataAccessException e) {
+            fileStore.delete(posterFile);
+            throw e;
+        }
     }
 
     // 게시글 수정 화면 조회
@@ -173,6 +189,20 @@ public class PostService {
         post.setContent(form.getContent().trim());
         post.setUpdatedAt(LocalDateTime.now());
 
+        if (form.getPoster() != null && !form.getPoster().isEmpty()) {
+            String oldPoster = post.getPosterFile();
+            String newPoster = fileStore.save(form.getPoster());
+            post.setPosterFile(newPoster);
+            try {
+                Post saved = postRepository.saveAndFlush(post);
+                deleteAfterCommit(oldPoster);
+                return saved;
+            } catch (DataAccessException e) {
+                fileStore.delete(newPoster);
+                throw e;
+            }
+        }
+
         return postRepository.save(post);
     }
 
@@ -186,7 +216,27 @@ public class PostService {
             checkWriter(post);
         }
 
+        if (enrollmentRepository.existsByPost(post)) {
+            throw new IllegalStateException("신청자가 있는 모집글은 삭제할 수 없습니다.");
+        }
+
         postRepository.delete(post);
+        deleteAfterCommit(post.getPosterFile());
+    }
+
+    private void deleteAfterCommit(String filename) {
+        if (filename == null) return;
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(
+                    new TransactionSynchronization() {
+                        @Override
+                        public void afterCommit() {
+                            fileStore.delete(filename);
+                        }
+                    });
+        } else {
+            fileStore.delete(filename);
+        }
     }
 
     // 로그인 확인

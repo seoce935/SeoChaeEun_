@@ -84,6 +84,23 @@ public class CartController {
         return "redirect:/cart";
     }
 
+    @PostMapping("/enrollments/{id}/cancel")
+    public String cancel(
+            @PathVariable("id") Long enrollmentId,
+            Principal principal,
+            RedirectAttributes redirect) {
+        if (principal == null) {
+            return "redirect:/login";
+        }
+        try {
+            enrollmentService.cancel(principal.getName(), enrollmentId);
+            redirect.addFlashAttribute("message", "신청을 취소했습니다.");
+        } catch (IllegalStateException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/cart";
+    }
+
     // 세션 바구니 가져오기
     @SuppressWarnings("unchecked")
     private Set<Long> getCart(HttpSession session) {

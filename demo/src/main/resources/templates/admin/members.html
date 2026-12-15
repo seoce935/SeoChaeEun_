@@ -76,7 +76,7 @@
                 <!-- 회원 통계 : ${members} = 컨트롤러가 넘겨준 회원 목록 -->
                 <!-- members.?[조건] : 목록에서 조건에 맞는 것만 골라내기 (SpEL 선택 문법) -->
                 <div class="row g-3 mb-4">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <div class="admin-card stat-card">
                             <div class="stat-icon" style="background: var(--primary-color);"><i class="bi-people"></i></div>
                             <div>
@@ -85,21 +85,30 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
+                        <div class="admin-card stat-card">
+                            <div class="stat-icon role-ADMIN"><i class="bi-shield-check"></i></div>
+                            <div>
+                                <div class="stat-num" th:text="${members.?[role == 'USER'].size()}">0</div>
+                                <div class="stat-label">일반 회원 (USER)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="admin-card stat-card">
+                            <div class="stat-icon role-USER"><i class="bi-person"></i></div>
+                            <div>
+                                <div class="stat-num" th:text="${members.?[role == 'MANAGER'].size()}">0</div>
+                                <div class="stat-label">운영자 (MANAGER)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
                         <div class="admin-card stat-card">
                             <div class="stat-icon role-ADMIN"><i class="bi-shield-check"></i></div>
                             <div>
                                 <div class="stat-num" th:text="${members.?[role == 'ADMIN'].size()}">0</div>
                                 <div class="stat-label">관리자 (ADMIN)</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="admin-card stat-card">
-                            <div class="stat-icon role-USER"><i class="bi-person"></i></div>
-                            <div>
-                                <div class="stat-num" th:text="${members.?[role != 'ADMIN'].size()}">0</div>
-                                <div class="stat-label">일반 회원 (USER · MANAGER)</div>
                             </div>
                         </div>
                     </div>

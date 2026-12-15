@@ -46,6 +46,21 @@ public class EnrollmentService {
                 .findByMember_UsernameOrderByIdDesc(username);
     }
 
+    @Transactional
+    public void cancel(String username, Long enrollmentId) {
+        Enrollment enrollment = enrollmentRepository
+                .findByIdAndMember_Username(enrollmentId, username)
+                .orElseThrow(() -> new IllegalStateException("신청 내역을 찾을 수 없습니다."));
+        Post post = postRepository.findByIdForUpdate(enrollment.getPost().getId())
+                .orElseThrow(() -> new IllegalStateException("모집글을 찾을 수 없습니다."));
+        enrollment = enrollmentRepository
+                .findByIdAndMember_Username(enrollmentId, username)
+                .orElseThrow(() -> new IllegalStateException("신청 내역을 찾을 수 없습니다."));
+        enrollmentRepository.delete(enrollment);
+        post.setAppliedCount(Math.max(0, post.getAppliedCount() - 1));
+        eventPublisher.publishEvent(SeatMessage.from(post));
+    }
+
     // 바구니 신청 확정
     @Transactional
     public int confirm(String username, Collection<Long> postIds) {

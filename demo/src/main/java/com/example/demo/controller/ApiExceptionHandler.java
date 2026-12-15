@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.dao.DataIntegrityViolationException;
 
 // [7주차 연습문제 2] @RestController 등의 예외를 한 곳에서 JSON으로 처리 (try-catch 생략)
 @RestControllerAdvice(annotations = RestController.class) // 화면(@Controller)에는 적용 X
@@ -20,5 +21,11 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, String>> conflict(IllegalStateException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Map.of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, String>> dataConflict(DataIntegrityViolationException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("error", "데이터가 이미 존재하거나 신청 조건이 변경되었습니다."));
     }
 }

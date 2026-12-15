@@ -11,7 +11,13 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.util.matcher.NegatedRequestMatcher;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.http.HttpStatus;
 
 @Configuration
 @EnableWebSecurity
@@ -38,7 +44,9 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/",
                     "/hello",
-                    "/testdb",
+                    "/api/hello",
+                    "/board",
+                    "/board/{id:[0-9]+}",
                     "/detailed_web.html",
                     "/detailed_communication.html",
                     "/detailed_creative.html",
@@ -47,6 +55,7 @@ public class SecurityConfig {
                     "/signup",
                     "/error"
                 ).permitAll()
+                .requestMatchers("/testdb").hasAnyRole("ADMIN", "MANAGER")
                 .requestMatchers(
                     "/css/**",
                     "/js/**",
@@ -75,7 +84,20 @@ public class SecurityConfig {
                 .key(resolveRememberMeKey())
                 .tokenValiditySeconds(REMEMBER_ME_VALIDITY_SECONDS)
                 .userDetailsService(userDetailsService)
-            );
+            )
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
+            .exceptionHandling(exceptions -> exceptions
+                .defaultAuthenticationEntryPointFor(
+                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
+                    new AntPathRequestMatcher("/api/**")
+                )
+                .defaultAuthenticationEntryPointFor(
+                    new LoginUrlAuthenticationEntryPoint("/login"),
+                    new NegatedRequestMatcher(
+                        new AntPathRequestMatcher("/api/**"))
+                )
+            )
+            .httpBasic(Customizer.withDefaults());
 
         return http.build();
     }

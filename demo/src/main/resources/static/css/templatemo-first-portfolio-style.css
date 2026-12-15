@@ -1299,3 +1299,339 @@ strong {
   }
 }
 
+/* Homepage navigation: keep all existing menu items in one row over the hero. */
+body nav.navbar.portfolio-home-nav {
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  z-index: 30;
+  padding: 0;
+}
+
+body nav.navbar.portfolio-home-nav > .container {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+  width: 100%;
+  max-width: 1440px;
+  padding: 9px clamp(12px, 2.2vw, 36px);
+  background: #535da1;
+  border-radius: 0 0 10px 10px;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-brand,
+body nav.navbar.portfolio-home-nav .navbar-brand:hover {
+  flex: 0 0 auto;
+  margin: 0 clamp(4px, .7vw, 12px) 0 0 !important;
+  color: #fff;
+  font-size: clamp(12px, 1.1vw, 16px);
+}
+
+body nav.navbar.portfolio-home-nav .navbar-toggler,
+body nav.navbar.portfolio-home-nav > .container > .d-flex.d-xl-none {
+  display: none !important;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-collapse.collapse {
+  display: flex !important;
+  flex: 1 1 auto;
+  flex-basis: auto;
+  align-items: center;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-collapse::-webkit-scrollbar {
+  display: none;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-nav {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+  margin: 0 clamp(8px, 1vw, 16px) 0 0 !important;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-nav .nav-link {
+  display: block;
+  margin: 0 !important;
+  padding: 7px clamp(3px, .42vw, 7px);
+  color: #fff;
+  font-size: clamp(8px, .88vw, 13px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-nav .nav-link.active,
+body nav.navbar.portfolio-home-nav .navbar-nav .nav-link:hover {
+  color: #20c3ad;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-account {
+  display: flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(4px, .55vw, 9px);
+  margin-left: auto !important;
+  padding-left: clamp(5px, .7vw, 12px);
+  white-space: nowrap;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-icon {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 0 !important;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 22px;
+}
+
+body nav.navbar.portfolio-home-nav .navbar-user {
+  margin: 0 !important;
+  color: #fff;
+  font-size: clamp(8px, .8vw, 12px);
+}
+
+body nav.navbar.portfolio-home-nav .role-badge {
+  padding: 2px 6px;
+  font-size: clamp(7px, .62vw, 10px);
+}
+
+body nav.navbar.portfolio-home-nav .navbar-account .custom-btn {
+  padding: 4px clamp(7px, .8vw, 12px);
+  border-width: 1px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: clamp(8px, .75vw, 11px);
+  line-height: 1.2;
+}
+
+body nav.navbar.portfolio-home-nav:not(.is-sticky) .navbar-account .custom-btn {
+  border-color: #fff;
+}
+
+body nav.navbar.portfolio-home-nav.is-sticky > .container {
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 18%);
+}
+
+body nav.navbar.portfolio-home-nav.is-sticky .navbar-brand,
+body nav.navbar.portfolio-home-nav.is-sticky .navbar-brand:hover,
+body nav.navbar.portfolio-home-nav.is-sticky .navbar-user {
+  color: var(--dark-color);
+}
+
+body nav.navbar.portfolio-home-nav.is-sticky .navbar-nav .nav-link {
+  color: var(--p-color);
+}
+
+body nav.navbar.portfolio-home-nav.is-sticky .navbar-nav .nav-link.active,
+body nav.navbar.portfolio-home-nav.is-sticky .navbar-nav .nav-link:hover {
+  color: var(--secondary-color);
+}
+
+body nav.navbar.portfolio-home-nav.is-sticky .navbar-account .custom-btn {
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+
+@media (max-width: 767px) {
+  body nav.navbar.portfolio-home-nav > .container {
+    gap: 4px;
+    padding: 8px 10px;
+  }
+
+  body nav.navbar.portfolio-home-nav .navbar-brand,
+  body nav.navbar.portfolio-home-nav .navbar-brand:hover {
+    margin-right: 4px !important;
+    font-size: 11px;
+  }
+
+  body nav.navbar.portfolio-home-nav .navbar-nav {
+    margin-right: 5px !important;
+  }
+
+  body nav.navbar.portfolio-home-nav .navbar-nav .nav-link {
+    padding-right: 3px;
+    padding-left: 3px;
+    font-size: clamp(7px, 1.3vw, 9px);
+  }
+
+  body nav.navbar.portfolio-home-nav .navbar-account {
+    gap: 3px;
+    padding-left: 4px;
+  }
+
+  body nav.navbar.portfolio-home-nav .navbar-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+    line-height: 18px;
+  }
+
+  body nav.navbar.portfolio-home-nav .navbar-user {
+    font-size: 8px;
+  }
+
+  body nav.navbar.portfolio-home-nav .role-badge {
+    padding: 1px 4px;
+    font-size: 7px;
+  }
+
+  body nav.navbar.portfolio-home-nav .navbar-account .custom-btn {
+    padding: 3px 6px;
+    font-size: 8px;
+  }
+}
+
+/* Keep the hero copy readable on one line and the portrait beside it. */
+body main .hero {
+  height: auto;
+  min-height: max(620px, 90vh);
+  padding: 112px 0 56px;
+}
+
+body main .hero > .container {
+  position: relative;
+  z-index: 3;
+}
+
+body main .hero > .container > .row {
+  align-items: center;
+}
+
+body main .hero-text {
+  top: 0;
+  margin-bottom: 0;
+}
+
+body main .hero-title-wrap {
+  flex-wrap: nowrap !important;
+  gap: clamp(8px, 1vw, 14px);
+  max-width: 100%;
+}
+
+body main .hero-title-wrap .avatar-image-large {
+  flex: 0 0 auto;
+  width: clamp(40px, 5vw, 76px);
+  height: clamp(40px, 5vw, 76px);
+}
+
+body main .hero-title-wrap .hero-title {
+  flex: 0 0 auto;
+  max-width: none;
+  margin-left: 0 !important;
+  padding: clamp(7px, .8vw, 12px) clamp(12px, 1.25vw, 20px);
+  font-size: clamp(14px, 2.3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+
+body main .hero h2 {
+  padding: clamp(6px, .7vw, 10px) clamp(12px, 1.25vw, 20px);
+  font-size: clamp(14px, 1.9vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+body main .hero .col-lg-5.position-relative {
+  min-height: clamp(240px, 34vw, 440px);
+}
+
+body main .hero-image-wrap {
+  top: 50%;
+  right: auto;
+  left: 50%;
+  width: min(100%, clamp(180px, 27vw, 360px));
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+body main .hero-image {
+  top: 50%;
+  right: auto;
+  left: 50%;
+  width: min(115%, clamp(220px, 36vw, 520px));
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  body main .hero > .container > .row {
+    flex-wrap: nowrap;
+  }
+
+  body main .hero > .container > .row > .col-lg-7 {
+    flex: 0 0 55%;
+    width: 55%;
+    max-width: 55%;
+  }
+
+  body main .hero > .container > .row > .col-lg-5 {
+    flex: 0 0 45%;
+    width: 45%;
+    max-width: 45%;
+  }
+}
+
+@media (max-width: 639px) {
+  body main .hero {
+    min-height: 0;
+    padding: 104px 0 48px;
+  }
+
+  body main .hero > .container > .row {
+    flex-wrap: wrap;
+  }
+
+  body main .hero > .container > .row > .col-lg-7,
+  body main .hero > .container > .row > .col-lg-5 {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body main .hero .col-lg-5.position-relative {
+    min-height: clamp(220px, 66vw, 320px);
+  }
+
+  body main .hero-title-wrap .avatar-image-large {
+    width: clamp(38px, 12vw, 48px);
+    height: clamp(38px, 12vw, 48px);
+  }
+
+  body main .hero-title-wrap .hero-title {
+    padding: 7px 10px;
+    font-size: clamp(14px, 4.4vw, 18px);
+  }
+
+  body main .hero h2 {
+    padding: 6px 10px;
+    font-size: clamp(14px, 3.7vw, 17px);
+  }
+
+  body main .hero-image-wrap {
+    width: min(72vw, 280px);
+  }
+
+  body main .hero-image {
+    width: min(88vw, 360px);
+  }
+}
+

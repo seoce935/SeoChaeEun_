@@ -111,7 +111,11 @@ public class BoardController {
 
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id) {
-        postService.delete(id);
+        try {
+            postService.delete(id);
+        } catch (IllegalStateException e) {
+            return "redirect:/board/" + id + "?deleteError";
+        }
         return "redirect:/board?deleted";
     }
 }

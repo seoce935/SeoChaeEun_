@@ -1,70 +1,59 @@
 <!doctype html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>403 접근 거부 - First Portfolio</title>
-
-        <!-- [6주차 제공] 403 에러 페이지 : templates/error/403.html 은 스프링 부트가 자동으로 사용한다. -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-        <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
-        <link th:href="@{/css/bootstrap-icons.css}" rel="stylesheet">
-        <link th:href="@{/css/templatemo-first-portfolio-style.css}" rel="stylesheet">
-
-        <style>
-            .auth-page {
-                min-height: 100vh;
-                background: linear-gradient(135deg, var(--primary-color) 0%, #3d4580 100%);
-                padding: 48px 16px;
-            }
-            .auth-card {
-                background: var(--white-color);
-                border-radius: var(--border-radius-medium);
-                box-shadow: 0 1rem 3rem rgba(0, 0, 0, .2);
-                max-width: 480px;
-                width: 100%;
-                padding: 40px 36px;
-            }
-            .error-code { font-size: 64px; font-weight: var(--font-weight-bold); color: #e05260; line-height: 1; }
-            .auth-icon {
-                width: 72px; height: 72px; line-height: 72px;
-                border-radius: 50%;
-                background: #e05260;
-                color: var(--white-color);
-                font-size: 32px;
-                text-align: center;
-            }
-            .custom-btn { border: 0; }
-        </style>
-    </head>
-
-    <body>
-        <main class="auth-page d-flex justify-content-center align-items-center">
-            <div class="auth-card text-center">
-                <div class="d-inline-block auth-icon mb-3"><i class="bi-shield-exclamation"></i></div>
-                <div class="error-code mb-2">403</div>
-                <h4 class="mb-2">접근 권한이 없습니다</h4>
-                <p class="text-muted mb-4">
-                    로그인은 되어 있지만, 이 페이지를 볼 수 있는 <strong>권한(ROLE)</strong>이 없습니다.<br>
-                    인증(Authentication)은 성공, 인가(Authorization)는 실패!
-                </p>
-
-                <!-- 현재 사용자와 권한 표시 -->
-                <div sec:authorize="isAuthenticated()" class="alert alert-light border py-2 mb-4 text-start">
-                    <div><i class="bi-person-circle me-1"></i>아이디 : <strong sec:authentication="name">student1</strong></div>
-                    <div><i class="bi-key me-1"></i>내 권한 : <code sec:authentication="principal.authorities">[ROLE_USER]</code></div>
-                    <div th:if="${path}"><i class="bi-link-45deg me-1"></i>요청 주소 : <code th:text="${path}">/admin/members</code></div>
-                </div>
-
-                <div class="d-flex gap-2">
-                    <a th:href="@{/}" class="custom-btn btn flex-fill"><i class="bi-house me-1"></i>메인으로</a>
-                    <a sec:authorize="isAuthenticated()" th:href="@{/mypage}"
-                       class="btn btn-outline-secondary flex-fill d-flex align-items-center justify-content-center"
-                       style="border-radius: var(--border-radius-large);"><i class="bi-person-vcard me-1"></i>내 정보</a>
-                </div>
-            </div>
-        </main>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내 정보 - First Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/css/bootstrap-icons.css}" rel="stylesheet">
+    <link th:href="@{/css/templatemo-first-portfolio-style.css}" rel="stylesheet">
+    <style>
+        body { min-height: 100vh; background: #f4f6fb; }
+        .profile-header { padding: 32px 0 88px; color: var(--white-color); background: linear-gradient(135deg, var(--primary-color), #3d4580); }
+        .profile-header h1 { color: var(--white-color); }
+        .profile-header a { color: rgba(255,255,255,.88); }
+        .profile-body { margin-top: -56px; padding-bottom: 48px; }
+        .profile-card { padding: 28px; border-radius: var(--border-radius-medium); background: var(--white-color); box-shadow: 0 .5rem 2rem rgba(0,0,0,.08); }
+        .profile-row { display: grid; grid-template-columns: minmax(110px, 180px) 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #edf0f5; }
+        .profile-row:last-child { border-bottom: 0; }
+        .profile-label { color: var(--p-color); }
+        .role-badge { display: inline-block; padding: 4px 11px; border-radius: 20px; color: white; font-size: 12px; font-weight: 700; }
+        .role-USER { background: var(--secondary-color); }
+        .role-MANAGER { background: #f0a030; }
+        .role-ADMIN { background: #e05260; }
+        @media (max-width: 575px) { .profile-card { padding: 20px; } .profile-row { grid-template-columns: 1fr; gap: 4px; } }
+    </style>
+</head>
+<body>
+<header class="profile-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <a th:href="@{/}" class="small"><i class="bi-house me-1"></i>메인으로</a>
+            <h1 class="h3 mt-2 mb-0"><i class="bi-person-vcard me-2"></i>내 정보</h1>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <span><i class="bi-person-circle me-1"></i><strong sec:authentication="name">user</strong>님</span>
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="btn btn-light">로그아웃</button>
+            </form>
+        </div>
+    </div>
+</header>
+<main class="profile-body">
+    <div class="container">
+        <section class="profile-card" aria-labelledby="profile-title">
+            <h2 id="profile-title" class="h5 mb-3">회원 정보</h2>
+            <div class="profile-row"><span class="profile-label">회원 번호</span><strong th:text="${member.id}">1</strong></div>
+            <div class="profile-row"><span class="profile-label">아이디</span><strong th:text="${member.username}">user01</strong></div>
+            <div class="profile-row"><span class="profile-label">이름</span><strong th:text="${member.name}">홍길동</strong></div>
+            <div class="profile-row"><span class="profile-label">권한</span><span><span class="role-badge" th:classappend="'role-' + ${member.role}" th:text="${member.role}">USER</span></span></div>
+            <div class="profile-row"><span class="profile-label">로그인 사용자</span><strong sec:authentication="name">user01</strong></div>
+        </section>
+        <div class="mt-3"><a th:href="@{/board}" class="btn btn-outline-primary"><i class="bi-chat-square-text me-1"></i>게시판</a></div>
+    </div>
+</main>
+</body>
 </html>

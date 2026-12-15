@@ -20,4 +20,11 @@ public interface EnrollmentRepository
     List<Enrollment> findByMember_UsernameOrderByIdDesc(
             String username
     );
+
+    java.util.Optional<Enrollment> findByIdAndMember_Username(
+            Long id, String username);
+
+    long countByPost(Post post);
+
+    boolean existsByPost(Post post);
 }

@@ -3,6 +3,7 @@ package com.example.demo.model.service;
 import java.util.List;
 
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -13,6 +14,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.dto.MemberForm;
@@ -91,8 +93,9 @@ public class MemberService implements UserDetailsService {
     @Transactional(readOnly = true)
     public Member findByUsername(String username) {
         return memberRepository.findByUsername(username)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "회원이 존재하지 않습니다: " + username));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "회원이 존재하지 않습니다."));
     }
 
     // 전체 회원 조회
@@ -105,14 +108,17 @@ public class MemberService implements UserDetailsService {
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
     public Member changeRole(Long id, String role) {
-
-        if (!"USER".equals(role) && !"ADMIN".equals(role)) {
-            throw new IllegalArgumentException("올바르지 않은 권한입니다.");
-        }
-
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "회원이 존재하지 않습니다: " + id));
+
+        checkNotMe(member);
+
+        if (!"USER".equals(role)
+                && !"MANAGER".equals(role)
+                && !"ADMIN".equals(role)) {
+            throw new IllegalArgumentException("올바르지 않은 권한입니다.");
+        }
 
         member.setRole(role);
 
@@ -139,7 +145,7 @@ public class MemberService implements UserDetailsService {
         memberRepository.delete(member);
     }
 
-    // 현재 로그인한 관리자 본인 삭제 방지
+    // 현재 로그인한 관리자 본인의 권한 변경·삭제 방지
     private void checkNotMe(Member member) {
 
         Authentication authentication =
@@ -150,7 +156,7 @@ public class MemberService implements UserDetailsService {
                 && authentication.getName().equals(member.getUsername())) {
 
             throw new IllegalArgumentException(
-                    "현재 로그인한 회원은 삭제할 수 없습니다.");
+                    "자기 자신의 권한 변경·삭제는 할 수 없습니다.");
         }
     }
 }
