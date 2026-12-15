@@ -54,6 +54,10 @@ public class MemberService implements UserDetailsService {
             throw new IllegalArgumentException("회원 정보를 입력해주세요.");
         }
 
+        if (!form.getPassword().equals(form.getPasswordConfirm())) {
+            throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+        }
+
         if (memberRepository.existsByUsername(form.getUsername())) {
             throw new IllegalArgumentException("이미 사용 중인 아이디입니다.");
         }

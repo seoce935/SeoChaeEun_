@@ -1,10 +1,15 @@
 package com.example.demo.config;
 
+import java.security.SecureRandom;
+import java.util.Base64;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -13,13 +18,20 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity // [6주차] 메서드 보안 활성화 : @PreAuthorize 사용
 public class SecurityConfig {
 
+    private static final int REMEMBER_ME_VALIDITY_SECONDS = 7 * 24 * 60 * 60;
+
+    @Value("${REMEMBER_ME_KEY:}")
+    private String configuredRememberMeKey;
+
     @Bean
     public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            UserDetailsService userDetailsService)
             throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
@@ -58,8 +70,24 @@ public class SecurityConfig {
                 .logoutSuccessUrl("/login?logout")
                 .invalidateHttpSession(true)
                 .deleteCookies("JSESSIONID", "remember-me")
+            )
+            .rememberMe(rememberMe -> rememberMe
+                .key(resolveRememberMeKey())
+                .tokenValiditySeconds(REMEMBER_ME_VALIDITY_SECONDS)
+                .userDetailsService(userDetailsService)
             );
 
         return http.build();
+    }
+
+    private String resolveRememberMeKey() {
+        if (configuredRememberMeKey != null
+                && !configuredRememberMeKey.isBlank()) {
+            return configuredRememberMeKey;
+        }
+
+        byte[] key = new byte[32];
+        new SecureRandom().nextBytes(key);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(key);
     }
 }
